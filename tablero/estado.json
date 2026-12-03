@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03 13:35",
+ "actualizado": "2026-12-03 18:36",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
@@ -64,7 +64,5 @@
   "x_pp"
  ],
  "series_con_dato_nuevo_del_indec": [],
- "otros_avisos": [
-  "AVISO: BYMA todavia no tiene el cierre del Merval de 2026-12-03"
- ]
+ "otros_avisos": []
 }
