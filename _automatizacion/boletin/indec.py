@@ -351,6 +351,10 @@ LECTORES = {"IPC": ipc, "EMAE": emae, "IPI, ISAC y supermercados": ipi_isac_supe
 # 2. Dato que no está en la API del INDEC: API del Estado (datos.gob.ar), controlada contra el archivo (con_archivo).
 _LEIDO: dict = {}
 _ARCHIVO: dict = {}
+# Excepción (03/12/2026): rubros de exportación solo del archivo. La API trae aparte un rubro 9 "Confidencial"
+# (secreto estadístico) que el cuadro publicado reparte entre los rubros, así que sus sumas quedan 7-16% abajo.
+# Si el archivo falla, la clave no se devuelve y queda la serie ya cargada (último dato bueno), nunca la API.
+SOLO_ARCHIVO = {"x_pp", "x_moa", "x_moi", "x_cye"}
 
 
 def _ts(i) -> pd.Timestamp:
@@ -391,6 +395,14 @@ def leer(tema: str, log=print) -> dict:
         log(f"AVISO: INDEC {tema}: no se pudo leer el archivo ({e.__class__.__name__}); queda solo la API del INDEC")
     out, de_api, de_arch = {}, [], []
     for k in dict.fromkeys(list(api) + list(arch)):
+        if k in SOLO_ARCHIVO:
+            f = [c.dropna() for c in (arch.get(k) or []) if c is not None and len(c)]
+            if f:
+                out[k] = f
+                de_arch.append(f"{k} (solo archivo: la API excluye el rubro confidencial)")
+            else:
+                log(f"AVISO: INDEC {k}: sin dato en el archivo; queda la serie ya cargada (no se usa la API)")
+            continue
         a = api.get(k) or []
         a = a[0].dropna() if a and a[0] is not None and len(a[0]) else None
         f = [c.dropna() for c in (arch.get(k) or []) if c is not None and len(c)]
