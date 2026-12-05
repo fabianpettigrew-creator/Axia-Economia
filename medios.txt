@@ -32,6 +32,17 @@
 # Las líneas que empiezan con # no se muestran en la web.
 # Si el archivo no tiene ningún bloque cargado, la sección no aparece en la web.
 
+Medio: Wapa Stream (Instagram)
+Título: Aguinaldo: ¿conviene invertirlo o cancelar deudas?
+Title: Year-end bonus: invest it or pay off debt?
+Fecha: 2026-12
+Tipo: Entrevista a José Tonelli
+Tipo EN: Interview with José Tonelli
+Programa: Algorímetro
+Formato: audiovisual
+Enlace: https://www.instagram.com/reel/Dgk4ALPiN14/
+---
+
 Medio: Wapa Stream
 Título: Cómo influyen las elecciones de Brasil, Estados Unidos e Israel en la economía argentina
 Title: How elections in Brazil, the United States and Israel affect the Argentine economy
