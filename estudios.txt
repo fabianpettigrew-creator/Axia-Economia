@@ -69,8 +69,8 @@ Title: Socioeconomic strata, Q3 2025 to Q2 2026
 Año: 2026
 Sector: Consumo y comercio minorista
 Sector EN: Consumer and retail
-Resumen: Cuántos hogares hay en cada estrato socioeconómico y cuánto ingresan, trimestre a trimestre. Entre el tercer trimestre de 2025 y el segundo de 2026 el ingreso real del hogar cayó 12,6% y, con umbrales de ingreso fijos en términos reales, el estrato Marginal sumó 789 mil hogares mientras el Medio y el Medio Bajo perdieron 917 mil. Sobre la Encuesta Permanente de Hogares del INDEC, con el ingreso corregido por subdeclaración.
-Summary: How many households are in each socioeconomic stratum and how much they earn, quarter by quarter. Between Q3 2025 and Q2 2026 real household income fell 12.6% and, with income thresholds fixed in real terms, the Marginal stratum gained 789,000 households while the Middle and Lower-middle strata lost 917,000. Based on INDEC's household survey, with income adjusted for under-reporting.
+Resumen: Cuántos hogares hay en cada estrato socioeconómico y cuánto ingresan, trimestre a trimestre. Entre el tercer trimestre de 2025 y el segundo de 2026 el ingreso real del hogar cayó 6,1% y, con umbrales de ingreso fijos en términos reales, el estrato Marginal sumó 442 mil hogares mientras el Medio y el Medio Bajo perdieron 629 mil. Sobre la Encuesta Permanente de Hogares del INDEC, con el ingreso corregido por subdeclaración.
+Summary: How many households are in each socioeconomic stratum and how much they earn, quarter by quarter. Between Q3 2025 and Q2 2026 real household income fell 6.1% and, with income thresholds fixed in real terms, the Marginal stratum gained 442,000 households while the Middle and Lower-middle strata lost 629,000. Based on INDEC's household survey, with income adjusted for under-reporting.
 Imagen: estratos-socioeconomicos.webp
 Visor: estratos-socioeconomicos
 ---
@@ -85,17 +85,6 @@ Summary: What the monthly consumption basket of a middle-income Buenos Aires hou
 Relevamiento: 2026-10-30
 Imagen: canasta-caba-semanal.webp
 Visor: canasta-caba-semanal
----
-
-Título: Cuánto ganan y en qué gastan los hogares argentinos
-Title: How much Argentine households earn and what they spend it on
-Año: 2026
-Sector: Consumo y comercio minorista
-Sector EN: Consumer and retail
-Resumen: Ingreso de los hogares corregido por subdeclaración, cinco estratos socioeconómicos, estructura del gasto por rubro y por región, y mercado de trabajo, sobre la Encuesta Permanente de Hogares y la Encuesta Nacional de Gastos del INDEC. Datos al segundo trimestre de 2026.
-Summary: Household income adjusted for under-reporting, five socioeconomic strata, the structure of spending by category and region, and the labour market, based on INDEC's household income and expenditure surveys. Data up to the second quarter of 2026.
-Imagen: hogares-ingresos-consumo.webp
-Visor: hogares-ingresos-consumo
 ---
 
 Título: Langostino argentino: precio, comercio y posición competitiva
