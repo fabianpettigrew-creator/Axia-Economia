@@ -338,7 +338,11 @@ def descargar() -> pd.DataFrame:
 
     # la API de series agrega a la frecuencia más baja si se mezclan: se pide por frecuencia
     for frec, ser in cat[cat.fuente == "series"].groupby("frec"):
-        df = api_series(list(ser.id))
+        try:
+            df = api_series(list(ser.id))
+        except Exception:
+            print("AVISO: apis.datos.gob.ar no respondió; sus series se toman del día anterior")
+            break
         for clave, sid in ser.id.items():
             agregar(clave, df[sid])
     fetch = {"bcra": lambda i: api_bcra(int(i)), "fred": api_fred, "yahoo": api_yahoo,
