@@ -124,6 +124,7 @@ def piezas_de_la_portada():
         t = t.replace('href="#', 'href="../#')
         t = t.replace('href="tablero/', 'href="../tablero/')
         t = t.replace('href="boletin/', 'href="../boletin/')
+        t = t.replace('href="publicaciones/', 'href="../publicaciones/')
         t = t.replace('src="marca/', 'src="../marca/')        # el logo oficial
         t = t.replace('href="../#inicio"', 'href="../"')
         return t
@@ -157,34 +158,36 @@ GUION_IDIOMA = """
 ESTILO_PAGINA = """
   <style>
     .pub-envoltorio{max-width:860px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,56px)}
-    .pub-volver{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#845b2c;text-decoration:none}
-    .pub-sector{display:block;margin-top:clamp(28px,4vw,44px);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#845b2c}
-    .pub-titulo{margin-top:14px;font-family:"Sora", Arial, sans-serif;font-weight:600;color:#1a2233;font-size:clamp(23px,3.43vw,39px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
-    .pub-fecha{display:block;margin-top:14px;font-size:13px;color:#5a6271;letter-spacing:.04em}
-    .pub-resumen{margin-top:clamp(24px,3vw,34px);font-size:clamp(17px,1.4vw,19px);color:#49536a;line-height:1.75;text-wrap:pretty}
+    .pub-volver{display:inline-flex;align-items:center;gap:8px;font-family:Archivo, Arial, sans-serif;font-size:15px;font-weight:500;color:#2E5E8C;text-decoration:none}
+    .pub-sector{display:block;margin-top:clamp(28px,4vw,44px);font-family:Archivo Narrow,Arial Narrow,sans-serif;font-size:15.5px;font-weight:500;color:#2E5E8C}
+    .pub-titulo{margin-top:14px;font-family:Archivo, Arial, sans-serif;font-weight:600;color:#17191E;font-size:clamp(23px,3.43vw,39px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+    .pub-fecha{display:block;margin-top:14px;font-family:Archivo Narrow,Arial Narrow,sans-serif;font-size:15px;color:#6B6B67}
+    .pub-resumen{margin-top:clamp(24px,3vw,34px);font-size:clamp(17px,1.4vw,19px);color:#6B6B67;line-height:1.75;text-wrap:pretty}
     .pub-cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start;margin-top:clamp(24px,3vw,34px)}
     .pub-cuerpo.con-portada{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
     .pub-cuerpo .pub-resumen{margin-top:0}
-    .pub-portada{display:block;width:100%;height:auto;border:1px solid #ddd6c9;border-radius:2px}
+    .pub-portada{display:block;width:100%;height:auto;border:1px solid #DCDCD8;border-radius:2px}
     @media (max-width:760px){
       .pub-cuerpo.con-portada{grid-template-columns:minmax(0,1fr)}
       .pub-portada{max-width:420px;order:-1}
     }
     .pub-acciones{margin-top:clamp(28px,3.4vw,40px);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-    .pub-boton{display:inline-flex;align-items:center;gap:9px;border:1px solid #b8874a;border-radius:2px;color:#845b2c;font-size:14px;font-weight:600;padding:11px 18px;text-decoration:none;background:none}
-    .pub-boton:hover{background:#845b2c;border-color:#845b2c;color:#fff}
-    .pub-nota{margin-top:clamp(36px,4vw,52px);padding-top:22px;border-top:1px solid #ddd6c9;font-size:14px;color:#5a6271;text-wrap:pretty}
+    .pub-boton{font-family:Archivo, Arial, sans-serif;display:inline-flex;align-items:center;gap:9px;border:1px solid #17191E;border-radius:2px;color:#17191E;font-size:14px;font-weight:600;padding:11px 18px;text-decoration:none;background:none}
+    .pub-boton:hover{background:#17191E;border-color:#17191E;color:#fff}
+    .pub-nota{margin-top:clamp(36px,4vw,52px);padding-top:22px;border-top:1px solid #DCDCD8;font-size:14px;color:#6B6B67;text-wrap:pretty}
     .pub-lista{max-width:1160px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,56px)}
-    .pub-fila{display:grid;grid-template-columns:clamp(64px,11vw,140px) minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,3vw,44px);padding:clamp(26px,3vw,38px) 0;border-top:1px solid #ddd6c9;align-items:start}
-    .pub-fila:last-child{border-bottom:1px solid #ddd6c9}
-    .pub-anio{display:block;font-family:"Sora", Arial, sans-serif;font-size:17px;color:#845b2c;line-height:1.3;font-weight:600}
-    .pub-mini{display:block;width:100%;height:auto;margin-top:12px;border:1px solid #ddd6c9;border-radius:2px}
-    .pub-fila h2{font-family:"Sora", Arial, sans-serif;font-weight:600;color:#1a2233;font-size:clamp(17px,1.56vw,21px);line-height:1.18}
-    .pub-fila h2 a{color:inherit;text-decoration:none;border-bottom:1px solid #ddd6c9}
-    .pub-fila h2 a:hover{border-bottom-color:#b8874a}
-    .pub-rel{display:block;margin-top:9px;font-size:13px;color:#5a6271}
-    .pub-fila .sec{display:block;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5a6271}
-    .pub-fila p{font-size:16px;color:#5d6676;text-wrap:pretty}
+    .pub-fila{display:grid;grid-template-columns:clamp(64px,11vw,140px) minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,3vw,44px);padding:clamp(26px,3vw,38px) 0;border-top:1px solid #DCDCD8;align-items:start}
+    .pub-fila:last-child{border-bottom:1px solid #DCDCD8}
+    .pub-anio{display:block;font-family:Archivo, Arial, sans-serif;font-size:17px;color:#2E5E8C;line-height:1.3;font-weight:600}
+    .pub-mini{display:block;width:100%;height:auto;margin-top:12px;border:1px solid #DCDCD8;border-radius:2px}
+    .pub-fila h3{font-family:Archivo, Arial, sans-serif;font-weight:600;color:#17191E;font-size:clamp(17px,1.56vw,21px);line-height:1.18}
+    .pub-fila h3 a{color:inherit;text-decoration:none;border-bottom:1px solid #DCDCD8}
+    .pub-fila h3 a:hover{border-bottom-color:#2E5E8C}
+    .pub-rel{display:block;margin-top:9px;font-family:Archivo Narrow,Arial Narrow,sans-serif;font-size:14.5px;color:#6B6B67}
+    .pub-fila .sec{display:block;margin-top:10px;font-family:Archivo Narrow,Arial Narrow,sans-serif;font-size:15px;font-weight:400;color:#6B6B67}
+    .pub-grupo{margin-top:clamp(44px,5vw,68px);font-family:Archivo, Arial, sans-serif;font-weight:600;color:#17191E;font-size:clamp(21px,2.2vw,28px);line-height:1.15}
+    .pub-grupo + p{margin-top:8px;font-size:16px;color:#6B6B67;max-width:62ch}
+    .pub-fila p{font-size:16px;color:#6B6B67;text-wrap:pretty}
     @media (max-width:760px){
       .pub-fila{grid-template-columns:76px minmax(0,1fr);row-gap:10px}
       .pub-fila > :last-child{grid-column:2}
@@ -217,7 +220,7 @@ def pagina(titulo_pestana, descripcion, url, cuerpo, cabeza, encabezado, pie, im
 {estilo}
 </head>
 <body>
-<div style="background:#f7f4ee;color:#232b3b;font-family:Manrope,system-ui,sans-serif;line-height:1.6">
+<div style="background:#FFFFFF;color:#17191E;font-family:'Source Serif 4',Georgia,serif;line-height:1.6">
 {encabezado}
 <main>
 {cuerpo}
@@ -274,7 +277,7 @@ def cuerpo_estudio(e):
     <p class="pub-nota">{nota}</p>
   </article>
 """.format(
-        volver=dos_idiomas("Todos los estudios", "All studies"),
+        volver=dos_idiomas("Todas las publicaciones", "All publications"),
         sector=dos_idiomas(e.get("sector", ""), e.get("sector en", "")),
         titulo=dos_idiomas(e.get("titulo", ""), e.get("title", ""), "span"),
         fecha=relevamiento(e) or esc(e.get("ano") or e.get("anio") or ""),
@@ -302,42 +305,77 @@ def miniatura(e):
             ).format(s=esc(e["slug"]), src=esc(src), l=lado)
 
 
-def cuerpo_indice(estudios):
+def frecuencia(e):
+    """Semanal / Mensual para los informes periodicos (campo Frecuencia, o se deduce del texto)."""
+    f = (e.get("frecuencia") or "").lower()
+    if not f:
+        if "semanal" in e.get("titulo", "").lower():
+            f = "semanal"
+        elif "todos los meses" in e.get("resumen", "").lower() or "mensual" in e.get("resumen", "").lower():
+            f = "mensual"
+    return {"semanal": ("Semanal", "Weekly"), "mensual": ("Mensual", "Monthly"), "diario": ("Diario", "Daily")}.get(f)
+
+
+def filas_de(estudios):
     filas = []
     for e in estudios:
+        f = frecuencia(e) if e.get("relevamiento") else None
         filas.append("""      <article class="pub-fila">
         <div><span class="pub-anio">{anio}</span>{mini}</div>
         <div>
-          <h2><a href="{slug}.html">{titulo}</a></h2>
+          <h3><a href="{slug}.html">{titulo}</a></h3>
           <span class="sec">{sector}</span>{rel}
         </div>
         <p>{resumen}</p>
       </article>""".format(
-            anio=esc(e.get("ano") or e.get("anio") or "—"),
+            anio=dos_idiomas(*f) if f else esc(e.get("ano") or e.get("anio") or "—"),
             slug=esc(e["slug"]),
             mini=miniatura(e),
             titulo=dos_idiomas(e.get("titulo", ""), e.get("title", "")),
             sector=dos_idiomas(e.get("sector", ""), e.get("sector en", "")),
             rel=('\n          <span class="pub-rel">%s</span>' % relevamiento(e)) if e.get("relevamiento") else "",
             resumen=dos_idiomas(e.get("resumen", ""), e.get("summary", ""))))
+    return "\n".join(filas)
+
+
+def cuerpo_indice(estudios):
+    periodicos = [e for e in estudios if e.get("relevamiento")]
+    otros = [e for e in estudios if not e.get("relevamiento")]
+    grupos = []
+    if periodicos:
+        grupos.append("""    <h2 class="pub-grupo">{t}</h2>
+    <p>{b}</p>
+    <div style="margin-top:clamp(20px,2.4vw,30px)">
+{f}
+    </div>""".format(t=dos_idiomas("Informes periódicos", "Periodic reports"),
+                     b=dos_idiomas("Relevamientos propios que se actualizan con cada medición.",
+                                   "Our own surveys, updated with every new round."),
+                     f=filas_de(periodicos)))
+    if otros:
+        grupos.append("""    <h2 class="pub-grupo">{t}</h2>
+    <p>{b}</p>
+    <div style="margin-top:clamp(20px,2.4vw,30px)">
+{f}
+    </div>""".format(t=dos_idiomas("Estudios", "Studies"),
+                     b=dos_idiomas("Estudios de mercado, sectoriales y de coyuntura.",
+                                   "Market, sector and economic studies."),
+                     f=filas_de(otros)))
 
     return """  <div class="pub-lista">
     <a class="pub-volver" href="../">← {volver}</a>
     <span class="pub-sector">{kicker}</span>
     <h1 class="pub-titulo">{titulo}</h1>
     <p class="pub-resumen" style="max-width:62ch">{bajada}</p>
-    <div style="margin-top:clamp(32px,4vw,52px)">
-{filas}
-    </div>
+{grupos}
   </div>
 """.format(
         volver=dos_idiomas("Inicio", "Home"),
-        kicker=dos_idiomas("Estudios", "Studies"),
-        titulo=dos_idiomas("Estudios de AXIA", "AXIA studies"),
+        kicker=dos_idiomas("Publicaciones", "Publications"),
+        titulo=dos_idiomas("Publicaciones de AXIA", "AXIA publications"),
         bajada=dos_idiomas(
             "Resúmenes de los estudios realizados por AXIA. Cada ficha enlaza al resumen completo; el informe original se entrega al cliente del trabajo.",
             "Summaries of the studies carried out by AXIA. Each entry links to the full summary; the original report is delivered to the client of the engagement."),
-        filas="\n".join(filas))
+        grupos="\n".join(grupos))
 
 
 def actualizar_sitemap(estudios):
@@ -406,7 +444,7 @@ def main():
 
     with open(os.path.join(SALIDA, "index.html"), "w", encoding="utf-8") as f:
         f.write(pagina(
-            "Estudios | AXIA Consultora Económica",
+            "Publicaciones | AXIA Consultora Económica",
             "Resúmenes de los estudios de mercado, sectoriales y de coyuntura realizados por AXIA.",
             "{}/publicaciones/".format(SITIO),
             cuerpo_indice(estudios), cabeza, encabezado, pie))

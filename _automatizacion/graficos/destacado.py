@@ -25,7 +25,9 @@ PAGINA = RAIZ / "index.html"
 INI, FIN = "<!-- grafico-destacado -->", "<!-- /grafico-destacado -->"
 
 # Manual de marca: marino la serie, bronce el ultimo dato, piedra el eje.
-MARINO, BRONCE, PIZARRA, PIEDRA, MARFIL = "#1a2233", "#b8874a", "#6a7382", "#ddd6c9", "#f7f4ee"
+# Imagen AXIA 2027: barras en gris dato, el ultimo dato en bermellon, globo en tinta
+MARINO, BRONCE, PIZARRA, PIEDRA, MARFIL = "#A9A9A5", "#D4421C", "#6B6B67", "#DCDCD8", "#FFFFFF"
+TINTA = "#17191E"
 
 MES_ES = "ene feb mar abr may jun jul ago sep oct nov dic".split()
 MES_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -82,7 +84,7 @@ def dibujar(datos):
         if ultimo:                        # el dato nuevo lleva su cifra a la vista
             p.append(f'<text class="gd-etq gd-es" x="{cx:.1f}" y="{y - 9:.1f}">{num(v)}%</text>'
                      f'<text class="gd-etq gd-en" x="{cx:.1f}" y="{y - 9:.1f}">{num(v, en=True)}%</text>')
-        p.append(f'<g class="gd-tip"><rect x="{tx:.1f}" y="{ty:.1f}" width="108" height="28" rx="4" fill="{MARINO}"/>'
+        p.append(f'<g class="gd-tip"><rect x="{tx:.1f}" y="{ty:.1f}" width="108" height="28" rx="4" fill="{TINTA}"/>'
                  f'<text class="gd-tt gd-es" x="{tx + 54:.1f}" y="{ty + 18.5:.1f}">{es} &#183; {num(v)}%</text>'
                  f'<text class="gd-tt gd-en" x="{tx + 54:.1f}" y="{ty + 18.5:.1f}">{en} &#183; {num(v, en=True)}%</text>'
                  '</g></g>')
@@ -120,7 +122,7 @@ def main():
            f'aria-label="Inflaci&#243;n mensual de los &#250;ltimos dos a&#241;os, '
            f'en porcentaje; el &#250;ltimo dato es de {MES_ES[int(ultimo[5:7]) - 1]}-{ultimo[2:4]}" '
            f'style="display:block;width:100%;height:auto;margin:clamp(14px,2vw,22px) 0 10px;'
-           f'font-family:Manrope,system-ui,sans-serif">\n{ESTILO}\n{dibujar(datos)}\n</svg>')
+           f'font-family:Archivo Narrow,Arial Narrow,sans-serif">\n{ESTILO}\n{dibujar(datos)}\n</svg>')
 
     pagina = PAGINA.read_text(encoding="utf-8")
     a, b = pagina.index(INI), pagina.index(FIN)
