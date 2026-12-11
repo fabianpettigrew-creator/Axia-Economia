@@ -161,7 +161,15 @@
      56 px de margen: recien desde unos 1250 px de ventana queda aire entre los dos.
      Mas angosto, la barra tapaba el anio de los estudios y los rotulos del grafico.
      Las mismas redes estan en Contacto y en el pie. */
-  @media (max-width:1259px){#redes-flotante{display:none}}
+  /* Pantallas de 1040 a 1259 px (notebooks, o monitores con zoom): barra compacta pegada
+     al borde, de 6 a 50 px. El contenido arranca en unos 52 px a 1040 de ancho, asi que
+     no lo tapa. Mas angosto se esconde: las redes siguen en Contacto y en el pie. */
+  @media (max-width:1259px){
+    #redes-flotante{left:6px;gap:6px;padding:7px 5px}
+    #redes-flotante a{width:32px;height:32px}
+    #redes-flotante svg{width:15px;height:15px}
+  }
+  @media (max-width:1039px){#redes-flotante{display:none}}
   @media (prefers-reduced-motion:reduce){#redes-flotante{transition:none}}
 </style>
 <link rel="canonical" href="https://axiaeconomia.ar/">
@@ -634,7 +642,7 @@ body{hanging-punctuation:first last}
       <div style="display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.35fr); gap: clamp(28px, 5vw, 64px); align-items: end;">
         <div>
           <span style="display: block; font-size: 15.5px; font-weight:500; color: #2E5E8C; margin-bottom: 18px;font-family:Archivo Narrow,Arial Narrow,sans-serif"><span data-es>Experiencia</span><span data-en>Experience</span></span>
-          <h2 style="font-family: Archivo, Arial, sans-serif; font-weight: 600; color: #17191E; font-size: clamp(25px, 3.28vw, 41px); line-height: 1.08; letter-spacing: -0.01em;"><span data-es>Trabajos representativos</span><span data-en>Representative work</span></h2>
+          <h2 style="font-family: Archivo, Arial, sans-serif; font-weight: 600; color: #17191E; font-size: clamp(25px, 3.28vw, 41px); line-height: 1.08; letter-spacing: -0.01em;"><span data-es>Estudios seleccionados</span><span data-en>Selected studies</span></h2>
         </div>
         <p style="font-size: 16.5px; color: #6B6B67; max-width: 58ch; text-wrap: pretty;">
           <span data-es>Una selección de trabajos realizados por el equipo, descriptos sin identificar a los clientes. Las referencias se amplían a pedido.</span>
