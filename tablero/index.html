@@ -8,17 +8,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='20.5' fill='%23fff' stroke='%231a2233' stroke-width='3'/%3E%3Cpath d='M14 27 L23 15 L32 27' fill='none' stroke='%23b8874a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Spectral:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Spectral:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="i18n_en.js?v=5fa2d1ff"></script>
 <script src="datos.js?v=a9f64718"></script>
 <style>
 /* Editorial: navegación superior en píldoras, indicadores grandes, gráfico a todo el ancho */
 :root{
-  --bg:#f7f4ee; --paper:#fffdf9; --ink:#1a2233; --ink-2:#4b5466; --ink-3:#6a7382; --rule:#ddd6c9; --rule-2:#ebe5da;
-  --navy:#1a2233; --gold:#b8874a; --soft:#f2ede4; --bar-soft:#8d97a8;
-  --s1:#1a2233; --s2:#b8874a; --s3:#8d97a8; --s4:#ddb27a; --pos:#5fae7e; --neg:#b5533c;
-  --display:"Sora", Arial, sans-serif; --ui:Manrope,system-ui,sans-serif;
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#17191E; --ink-2:#4F504C; --ink-3:#6B6B67; --rule:#DCDCD8; --rule-2:#EAEAE6;
+  --navy:#17191E; --gold:#2E5E8C; --acento:#D4421C; --soft:#F4F3EF; --bar-soft:#A9A9A5;
+  --s1:#17191E; --s2:#2E5E8C; --s3:#A9A9A5; --s4:#D4421C; --pos:#2E5E8C; --neg:#D4421C;
+  --display:Archivo, Arial, sans-serif; --ui:Archivo,system-ui,sans-serif; --texto:"Source Serif 4",Georgia,serif; --rotulo:"Archivo Narrow","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -26,36 +26,36 @@ a{color:inherit}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-.top{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .top .fila{max-width:1160px;margin:0 auto;height:64px;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:18px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
 .logo b{font-family:"Spectral",Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.045em;color:var(--ink)}
 .logo small{display:block;font-size:8px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
 .top .sep{width:1px;height:26px;background:var(--rule)}
-.top .nombre{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.top .nombre{font-family:var(--rotulo);font-size:15.5px;font-weight:500;color:var(--gold);text-decoration:none}
 .top .nombre{display:inline-flex;align-items:center;gap:9px}
-.top .nombre .vivo{width:7px;height:7px;border-radius:50%;background:#3e7a55;position:relative;flex:none}
-.top .nombre .vivo::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #3e7a55;animation:axVivo 1.8s ease-out infinite}
-.top .nombre .brillo{background:linear-gradient(100deg,var(--gold) 40%,#f3dcb4 50%,var(--gold) 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:axBrillo 6s ease-in-out infinite}
+.top .nombre .vivo{width:7px;height:7px;border-radius:50%;background:var(--gold);position:relative;flex:none}
+.top .nombre .vivo::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:axVivo 1.8s ease-out infinite}
+.top .nombre .brillo{background:linear-gradient(100deg,var(--gold) 40%,#8FB0D1 50%,var(--gold) 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:axBrillo 6s ease-in-out infinite}
 @keyframes axVivo{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
 @keyframes axBrillo{0%{background-position:100% 0}35%,100%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.top .nombre .vivo::after,.top .nombre .brillo{animation:none}.top .nombre .brillo{color:var(--gold);background:none}}
 .top .esp{flex:1}
 .top .act{font-size:12.5px;color:var(--ink-3)}
-.idioma{background:none;border:1px solid var(--rule);border-radius:2px;padding:5px 10px;font:inherit;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ink-2);cursor:pointer}
+.idioma{background:none;border:1px solid var(--rule);border-radius:2px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
 .idioma:hover{border-color:var(--gold);color:var(--gold)}
 .navb{display:flex;flex-wrap:wrap;gap:6px;max-width:1160px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 10px;scrollbar-width:none}
 .navb::-webkit-scrollbar{display:none}
-.navb a{white-space:nowrap;text-decoration:none;font-size:13.5px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2)}
+.navb a{white-space:nowrap;text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2)}
 .navb a:hover{border-color:var(--gold);color:var(--gold)}
 .navb a.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
 main{max-width:1060px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,3vw,32px) 64px}
 
 /* portada */
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(27px,3.59vw,42px);line-height:1.05;letter-spacing:-.01em;margin-top:10px;text-wrap:balance}
-.bajada{color:var(--ink-2);max-width:62ch;margin-top:12px;font-size:16px}
+.eyebrow{font-family:var(--rotulo);font-size:15.5px;font-weight:500;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,3.59vw,42px);line-height:1.05;letter-spacing:-.01em;margin-top:10px;text-wrap:balance}
+.bajada{font-family:var(--texto);color:var(--ink-2);max-width:62ch;margin-top:12px;font-size:17px}
 .bloque{margin-top:clamp(30px,4vw,46px)}
 .bloque-tit{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:16px}
 .bloque-tit h2{font-family:var(--display);font-weight:600;font-size:21px}
@@ -65,34 +65,34 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(27px,3.59vw,42px);
 .tarjeta:hover{border-color:var(--gold);transform:translateY(-1px)}
 .tarjeta svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5}
 .tarjeta h3{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.15;margin-top:6px}
-.tarjeta p{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.tarjeta p{font-family:var(--texto);font-size:14.5px;color:var(--ink-2);line-height:1.45}
 .tarjeta .dato{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule-2);display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--ink-3)}
 .tarjeta .dato b{font-size:17px;font-weight:600;color:var(--ink);white-space:nowrap}
 .grilla.secs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mini{margin:6px 0 0}
 .tarjeta .mini svg{display:block;width:100%;height:64px;stroke:none}
-.mini figcaption{font-size:11px;color:var(--ink-3);margin-top:4px}
-.tarjeta.pedido{background:linear-gradient(180deg,#fffdf9,#f8f3ea)}
-.chip{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--soft);color:#8f6531}
+.mini figcaption{font-family:var(--rotulo);font-size:13px;color:var(--ink-3);margin-top:4px}
+.tarjeta.pedido{background:var(--soft)}
+.chip{position:absolute;top:14px;right:14px;font-family:var(--rotulo);font-size:14px;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--gold)}
 
 /* sección */
 .migas{font-size:12.5px;color:var(--ink-3)}
 .migas a{text-decoration:none;border-bottom:1px solid var(--rule)}
 .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--navy);padding-bottom:14px;margin-top:6px}
 .cab h1{font-size:clamp(32px,4vw,46px);margin-top:4px}
-.cab .sub{color:var(--ink-2);margin-top:4px}
-.pill{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.cab .sub{font-family:var(--texto);color:var(--ink-2);margin-top:4px;font-size:16px}
+.pill{font-family:var(--rotulo);font-size:14px;font-weight:500;color:var(--ink-2);background:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;white-space:nowrap}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
 .kpi{padding:18px 16px 16px;min-width:0}
 .kpi+.kpi{border-left:1px solid var(--rule)}
-.kpi .e{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .e{font-family:var(--rotulo);font-size:14.5px;font-weight:500;color:var(--gold)}
 .kpi .v{font-weight:600;font-size:30px;letter-spacing:-.02em;line-height:1.15;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .d{font-size:12.5px;color:var(--ink-3)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;margin-top:22px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{background:none;border:0;padding:12px 12px 10px;font-size:14px;font-weight:600;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs button:first-child{padding-left:0}
-.tabs button.on{color:var(--ink);border-color:var(--gold)}
+.tabs button.on{color:var(--ink);border-color:var(--acento)}
 .herr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:16px}
 .herr .tit{font-weight:600;font-size:16px;margin-right:auto}
 .herr .tit small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3)}
@@ -121,16 +121,16 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(27px,3.59vw,42px);
 .tabla-g20 th:first-child{text-align:left;position:sticky;left:0;background:inherit;z-index:1}
 .tabla-g20 tbody th{font-weight:500;background:var(--paper)}
 .tabla-g20 td .desf{color:var(--neg);font-weight:600}
-.tabla-g20 tr.arg th,.tabla-g20 tr.arg td{background:#f6ecdc;font-weight:600}
+.tabla-g20 tr.arg th,.tabla-g20 tr.arg td{background:var(--soft);font-weight:600}
 /* columna fija (país / componente): fondo opaco para que no se vea lo que pasa por debajo al desplazar */
 .tabla-g20 tbody th:first-child{background:var(--paper)}
 .tabla-g20 thead th:first-child{background:var(--bg);z-index:2}
-.tabla-g20 tbody tr.arg th:first-child{background:#f6ecdc}
+.tabla-g20 tbody tr.arg th:first-child{background:var(--soft)}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .cats{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .cat{font-size:10px;font-weight:600;font-style:normal;letter-spacing:.02em;padding:1px 7px;border-radius:999px;color:#fff;border:1px solid transparent;line-height:1.5}
-.cat.nuc{background:#1a2233}.cat.reg{background:#b8874a}.cat.est{background:#3d6fa8}
-.cat.sec{background:transparent}.cat.nuc.sec{color:#1a2233;border-color:#1a2233}.cat.reg.sec{color:#8f6531;border-color:#b8874a}.cat.est.sec{color:#3d6fa8;border-color:#3d6fa8}
+.cat.nuc{background:#17191E}.cat.reg{background:#D4421C}.cat.est{background:#2E5E8C}
+.cat.sec{background:transparent}.cat.nuc.sec{color:#17191E;border-color:#17191E}.cat.reg.sec{color:#D4421C;border-color:#D4421C}.cat.est.sec{color:#2E5E8C;border-color:#2E5E8C}
 .pills button{font-size:12.5px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink-2)}
 .pills button:hover{border-color:var(--gold);color:var(--gold)}
 .pills button.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -144,21 +144,21 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(27px,3.59vw,42px);
 .tabla-g20 tr.agr th,.tabla-g20 tr.agr td{color:var(--ink-3);font-style:italic}
 .lienzo{position:relative;height:400px;padding-top:10px}
 .fuente{font-size:12px;color:var(--ink-3);margin-top:6px}
-.nota{background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;margin-top:20px;font-size:14px;color:var(--ink-2);border-radius:2px}
+.nota{background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;margin-top:20px;font-family:var(--texto);font-size:15px;color:var(--ink-2);border-radius:2px}
 
 /* a pedido */
-.pedido-box{background:var(--navy);color:#fff;border-radius:4px;padding:clamp(24px,4vw,40px);margin-top:24px}
+.pedido-box{background:var(--soft);color:var(--ink);border-radius:4px;padding:clamp(24px,4vw,40px);margin-top:24px}
 .pedido-box h2{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-0.015em}
-.pedido-box p{color:rgba(255,255,255,.82);margin-top:10px;max-width:60ch}
-.pedido-box ul{margin:16px 0 0 18px;color:rgba(255,255,255,.88)}
+.pedido-box p{font-family:var(--texto);color:var(--ink-2);margin-top:10px;max-width:60ch}
+.pedido-box ul{margin:16px 0 0 18px;font-family:var(--texto);color:var(--ink-2)}
 .pedido-box li{margin-top:4px}
 .contacto{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .contacto a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:2px;text-decoration:none;font-size:14px;font-weight:600}
-.contacto .c1{background:var(--gold);color:#fff}
-.contacto .c2{border:1px solid rgba(255,255,255,.4);color:#fff}
+.contacto .c1{background:var(--ink);color:#fff}
+.contacto .c2{border:1px solid var(--ink);color:var(--ink)}
 .contacto a:hover{filter:brightness(1.08)}
 
-.pie{max-width:1060px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 40px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.pie{max-width:1060px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 40px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 .pie a{color:var(--ink-2)}
 
 @media (max-width:1000px){ .grilla.secs{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -486,13 +486,13 @@ function dibujarSolapa(){
   document.querySelector(".lienzo").hidden = false;
   if (esG20){ rangos.style.display = "none"; dibujarG20(tab, x.g20, x.g20_ult); return; }
   if (tab.tipo === "brechas"){ rangos.style.display = "none"; dibujarBrechas(x.brechas); return; }
-  const ink3 = CSSV("--ink-3"), grid = CSSV("--rule-2"), cols = [CSSV("--s1"), CSSV("--s2"), CSSV("--s3"), CSSV("--s4"), "#ddd6c9", "#6a7382"];
-  const tip = {backgroundColor:"#1a2233", titleFont:{family:"Manrope",weight:"600"}, bodyFont:{family:"Manrope"}, padding:10, boxPadding:4,
+  const ink3 = CSSV("--ink-3"), grid = CSSV("--rule-2"), cols = [CSSV("--s1"), CSSV("--s2"), CSSV("--s3"), CSSV("--s4"), "#DCDCD8", "#6B6B67"];
+  const tip = {backgroundColor:"#17191E", titleFont:{family:"Archivo Narrow",weight:"600"}, bodyFont:{family:"Archivo Narrow"}, padding:10, boxPadding:4,
     callbacks:{label:c=>` ${c.dataset.label}: ${tab.rebase ? fnum(c.parsed.y,1) : fval(tab, c.parsed[tab.tipo==="hbar"?"x":"y"])}`}};
-  const ticksY = {color:ink3, font:{family:"Manrope",size:11}, callback:v=>fnum(v, Math.abs(v)>=100 || tab.dec===0 ? 0 : (Math.abs(v)<10 ? Math.min(tab.dec,2) : 1))};
+  const ticksY = {color:ink3, font:{family:"Archivo Narrow",size:11}, callback:v=>fnum(v, Math.abs(v)>=100 || tab.dec===0 ? 0 : (Math.abs(v)<10 ? Math.min(tab.dec,2) : 1))};
   const base = {responsive:true, maintainAspectRatio:false, animation:{duration:250},
-    plugins:{legend:{position:"top", align:"start", labels:{font:{family:"Manrope",size:12}, color:CSSV("--ink-2"), boxWidth:12, boxHeight:12, usePointStyle:true, pointStyle:"rectRounded"}}, tooltip:tip},
-    scales:{x:{grid:{display:false}, ticks:{color:ink3, font:{family:"Manrope",size:11}, maxRotation:0, autoSkipPadding:18}},
+    plugins:{legend:{position:"top", align:"start", labels:{font:{family:"Archivo Narrow",size:12}, color:CSSV("--ink-2"), boxWidth:12, boxHeight:12, usePointStyle:true, pointStyle:"rectRounded"}}, tooltip:tip},
+    scales:{x:{grid:{display:false}, ticks:{color:ink3, font:{family:"Archivo Narrow",size:11}, maxRotation:0, autoSkipPadding:18}},
             y:{grid:{color:grid}, border:{display:false}, ticks:ticksY}}};
   const ctx = document.getElementById("g");
   if (tab.tipo==="hbar"){
@@ -501,7 +501,7 @@ function dibujarSolapa(){
     grafico = new Chart(ctx, {type:"bar", data:{labels:nombres, datasets:[{label:tab.t, data:vals, borderRadius:3, maxBarThickness:22,
       backgroundColor:vals.map(v=>v>=0?CSSV("--pos"):CSSV("--neg"))}]},
       options:{...base, indexAxis:"y", plugins:{...base.plugins, legend:{display:false}},
-        scales:{x:{grid:{color:grid}, border:{display:false}, ticks:ticksY}, y:{grid:{display:false}, ticks:{color:CSSV("--ink-2"), font:{family:"Manrope",size:11.5}, autoSkip:false}}}}});
+        scales:{x:{grid:{color:grid}, border:{display:false}, ticks:ticksY}, y:{grid:{display:false}, ticks:{color:CSSV("--ink-2"), font:{family:"Archivo Narrow",size:11.5}, autoSkip:false}}}}});
     estado.visible = {cats:nombres, series:{[tab.t]:vals}};
     return;
   }
@@ -524,11 +524,11 @@ function dibujarSolapa(){
     const barCol = tab.signo ? ys.map(v=>v>=0?CSSV("--pos"):CSSV("--neg")) : etiquetas.map((_,i)=>i===etiquetas.length-1?cols[0]:CSSV("--bar-soft"));
     // tab.bandas: límites de una banda (superior, inferior): líneas punteadas doradas y el área entre ellas sombreada
     if (tab.bandas && tab.bandas.includes(n))
-      return {label:n, data:ys, borderColor:"#b8874a", borderDash:[5,4], borderWidth:1.4, pointRadius:0, pointHoverRadius:3,
-              backgroundColor:"rgba(184,135,74,.09)", fill:n===tab.bandas[0] ? "+1" : false, tension:0, spanGaps:false, order:3};
+      return {label:n, data:ys, borderColor:"#D4421C", borderDash:[5,4], borderWidth:1.4, pointRadius:0, pointHoverRadius:3,
+              backgroundColor:"rgba(212,66,28,.07)", fill:n===tab.bandas[0] ? "+1" : false, tension:0, spanGaps:false, order:3};
     // tab.lineas: series que van en línea dentro de un gráfico de barras (delante de las barras)
     if (tab.lineas && tab.lineas.includes(n))
-      return {type:"line", label:n, data:ys, borderColor:"#b8874a", backgroundColor:"#b8874a", borderWidth:2.75, pointRadius:0, pointHoverRadius:4, tension:0, spanGaps:true, order:0};
+      return {type:"line", label:n, data:ys, borderColor:"#D4421C", backgroundColor:"#D4421C", borderWidth:2.75, pointRadius:0, pointHoverRadius:4, tension:0, spanGaps:true, order:0};
     // tab.barras: series que van en barras dentro de un gráfico de líneas (detrás de las líneas)
     if (tab.barras && tab.barras.includes(n))
       return {type:"bar", label:n, data:ys, backgroundColor:CSSV("--bar-soft"), borderWidth:0, borderRadius:3, order:2};
@@ -568,8 +568,8 @@ function dibujarG20(tab, G, U){
 
   const tit = document.getElementById("g-tit"), lienzo = document.querySelector(".lienzo"), ctx = document.getElementById("g");
   const ink3 = CSSV("--ink-3"), grid = CSSV("--rule-2");
-  const tick = {color:ink3, font:{family:"Manrope",size:11}};
-  const tip = {backgroundColor:"#1a2233", titleFont:{family:"Manrope",weight:"600"}, bodyFont:{family:"Manrope"}, padding:10, boxPadding:4};
+  const tick = {color:ink3, font:{family:"Archivo Narrow",size:11}};
+  const tip = {backgroundColor:"#17191E", titleFont:{family:"Archivo Narrow",weight:"600"}, bodyFont:{family:"Archivo Narrow"}, padding:10, boxPadding:4};
 
   if (g.vista === "proy"){
     // todos los indicadores de un año proyectado por el FMI
@@ -606,12 +606,12 @@ function dibujarG20(tab, G, U){
     options:{responsive:true, maintainAspectRatio:false, animation:{duration:250}, indexAxis:"y",
       plugins:{legend:{display:false}, tooltip:{...tip, callbacks:{label:c=>" "+gfmt(I, c.parsed.x)+tagP(g.anio)}}},
       scales:{x:{grid:{color:grid}, border:{display:false}, ticks:{...tick, callback:v=>fnum(v, Math.abs(v)>=100?0:1)}},
-              y:{grid:{display:false}, ticks:{color:CSSV("--ink-2"), font:{family:"Manrope",size:11.5}, autoSkip:false}}}}});
+              y:{grid:{display:false}, ticks:{color:CSSV("--ink-2"), font:{family:"Archivo Narrow",size:11.5}, autoSkip:false}}}}});
   estado.visible = {h:"País", cats:ps.map(p=>G.paises[p]), series:{[`${I.n} ${g.anio} (${I.u})`]:vals}};
 }
 
 // ---------- Precios: brechas de cada componente del IPC con el nivel general ----------
-const B_COL = ["#1a2233","#b8874a","#8d97a8","#ddb27a","#ddd6c9","#6b5b95","#4a8f8f","#c27c2c","#8a8f98","#d06f8e","#2f8f5b","#6a4a2a","#5b7fc4","#b3a13a","#943b6b"];
+const B_COL = ["#17191E","#2E5E8C","#A9A9A5","#D4421C","#ddd6c9","#6b5b95","#4a8f8f","#c27c2c","#8a8f98","#d06f8e","#2f8f5b","#6a4a2a","#5b7fc4","#b3a13a","#943b6b"];
 const MES3 = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const mesC = f => MES3[+f.slice(5,7)-1] + "-" + f.slice(2,4);
 const BASES = {"2019-10-01":"octubre 2019", "2023-10-01":"octubre 2023"};
@@ -665,8 +665,8 @@ function dibujarBrechas(B){
   document.getElementById("g-fuente").textContent = "INDEC";
 
   const tit = document.getElementById("g-tit"), lienzo = document.querySelector(".lienzo"), ctx = document.getElementById("g");
-  const ink3 = CSSV("--ink-3"), grid = CSSV("--rule-2"), tick = {color:ink3, font:{family:"Manrope",size:11}};
-  const tip = {backgroundColor:"#1a2233", titleFont:{family:"Manrope",weight:"600"}, bodyFont:{family:"Manrope"}, padding:10, boxPadding:4};
+  const ink3 = CSSV("--ink-3"), grid = CSSV("--rule-2"), tick = {color:ink3, font:{family:"Archivo Narrow",size:11}};
+  const tip = {backgroundColor:"#17191E", titleFont:{family:"Archivo Narrow",weight:"600"}, bodyFont:{family:"Archivo Narrow"}, padding:10, boxPadding:4};
   const vr = (s, i, j) => s[i]==null || s[j]==null ? null : (s[i]/s[j] - 1) * 100;
   const rel = (v, gen) => ((1+v/100)/(1+gen/100) - 1)*100;   // cambio % del precio relativo
 
@@ -681,16 +681,16 @@ function dibujarBrechas(B){
     tit.innerHTML = `Brecha con el nivel general · ${etiq}<small>${relativo ? "Cambio % del precio relativo (componente / nivel general)" : "Puntos porcentuales: inflación del componente menos la del nivel general"} · ${lugar} · ${mesAnio(ult)} · nivel general: ${fnum(gen,1)}%${filas.some(f=>CAT_CLS[f.c]) ? " · en pastilla, las categorías" : ""}</small>`;
     lienzo.style.height = Math.max(300, 28*filas.length + 60) + "px";
     grafico = new Chart(ctx, {type:"bar", data:{labels:filas.map(f=>f.c), datasets:[{label:"Brecha", data:filas.map(f=>f.b), borderRadius:3, maxBarThickness:20,
-      backgroundColor:filas.map(f=>f.b>=0?"#a8524b":"#3d6fa8")}]},
+      backgroundColor:filas.map(f=>f.b>=0?"#D4421C":"#2E5E8C")}]},
       options:{responsive:true, maintainAspectRatio:false, animation:{duration:250}, indexAxis:"y",
         plugins:{legend:{display:false}, tooltip:{...tip, callbacks:{label:c=>{ const f = filas[c.dataIndex];
           return [` Brecha: ${fsig(f.b,1)}${relativo?"%":" p.p."}`, ` ${f.c}: ${fnum(f.v,1)}%`, ` Nivel general: ${fnum(gen,1)}%`]; }}}},
         scales:{x:{grid:{color:grid}, border:{display:false}, ticks:{...tick, callback:v=>fsig(v, Math.abs(v)>=10?0:1)}},
                 // las categorías se dibujan como pastilla (plugin de abajo): su texto normal queda transparente
-                y:{grid:{display:false}, ticks:{color:c=>CAT_CLS[filas[c.index]?.c] ? "transparent" : CSSV("--ink-2"), font:{family:"Manrope",size:11.5}, autoSkip:false, padding:12}}}},
+                y:{grid:{display:false}, ticks:{color:c=>CAT_CLS[filas[c.index]?.c] ? "transparent" : CSSV("--ink-2"), font:{family:"Archivo Narrow",size:11.5}, autoSkip:false, padding:12}}}},
       plugins:[{id:"pastillasCategoria", afterDraw(ch){
-        const y = ch.scales.y, cx = ch.ctx, colPill = {"Núcleo":"#1a2233", "Regulados":"#b8874a", "Estacionales":"#3d6fa8"};
-        cx.save(); cx.font = "600 11px Manrope"; cx.textBaseline = "middle"; cx.textAlign = "right";
+        const y = ch.scales.y, cx = ch.ctx, colPill = {"Núcleo":"#17191E", "Regulados":"#D4421C", "Estacionales":"#2E5E8C"};
+        cx.save(); cx.font = "600 11px \"Archivo Narrow\""; cx.textBaseline = "middle"; cx.textAlign = "right";
         filas.forEach((f,i)=>{ if (!colPill[f.c]) return;
           const yy = y.getPixelForTick(i), der = y.right - 8, w = cx.measureText(T(f.c)).width + 14, h = 18;
           cx.fillStyle = colPill[f.c]; cx.beginPath(); cx.roundRect(der - w, yy - h/2, w, h, 9); cx.fill();
@@ -708,10 +708,10 @@ function dibujarBrechas(B){
     lienzo.style.height = "";
     const sets = cs.map((c,k)=>({label:c, data:xs.map((_,i)=>R.comp[c][b+i]==null || R.comp[c][b]==null ? null : R.comp[c][b+i]/R.comp[c][b] / (R.general[b+i]/R.general[b]) * 100), spanGaps:true,
       borderColor:B_COL[k%B_COL.length], backgroundColor:B_COL[k%B_COL.length], borderWidth:2.75, pointRadius:0, pointHoverRadius:4, tension:0}));
-    sets.push({label:"Nivel general", data:xs.map(()=>100), borderColor:"#9aa0a8", borderDash:[5,4], borderWidth:1.5, pointRadius:0, pointHoverRadius:0});
+    sets.push({label:"Nivel general", data:xs.map(()=>100), borderColor:"#A9A9A5", borderDash:[5,4], borderWidth:1.5, pointRadius:0, pointHoverRadius:0});
     grafico = new Chart(ctx, {type:"line", data:{labels:xs, datasets:sets},
       options:{responsive:true, maintainAspectRatio:false, animation:{duration:250}, interaction:{mode:"index", intersect:false},
-        plugins:{legend:{position:"top", align:"start", labels:{font:{family:"Manrope",size:12}, color:CSSV("--ink-2"), boxWidth:12, boxHeight:12, usePointStyle:true, pointStyle:"rectRounded"}},
+        plugins:{legend:{position:"top", align:"start", labels:{font:{family:"Archivo Narrow",size:12}, color:CSSV("--ink-2"), boxWidth:12, boxHeight:12, usePointStyle:true, pointStyle:"rectRounded"}},
           tooltip:{...tip, itemSort:(a,b)=>b.parsed.y-a.parsed.y, filter:it=>it.dataset.label!=="Nivel general",
             callbacks:{title:it=>mesAnio(xs[it[0].dataIndex]), label:c=>` ${c.dataset.label}: ${fnum(c.parsed.y,1)}`}}},
         scales:{x:{grid:{display:false}, ticks:{...tick, maxRotation:0, autoSkipPadding:18, callback:v=>mesC(xs[v])}},
@@ -728,7 +728,7 @@ function dibujarBrechas(B){
     const vals = cs.map(c=>{ const v = vr(R.comp[c], n, j); return {v, b:rel(v, gen)}; });
     const tope = Math.max(...vals.map(x=>Math.abs(x.b)), 0.1);   // cada columna satura en su brecha máxima
     return {et, gen, vals, tope, sub:`${m==="anio" ? "dic-"+B.x[j].slice(2,4) : mesC(B.x[j])} a ${mesC(ult)}`}; });
-  const celda = (b, tope) => { const a = Math.min(Math.abs(b)/tope, 1)*.8, col = b>=0 ? `rgba(168,82,75,${a})` : `rgba(61,111,168,${a})`;
+  const celda = (b, tope) => { const a = Math.min(Math.abs(b)/tope, 1)*.8, col = b>=0 ? `rgba(212,66,28,${a})` : `rgba(46,94,140,${a})`;
     return `background:${col};color:${a>.5?"#fff":"inherit"}`; };
   const fv = v => { const d = Math.abs(v)>=1000 ? 0 : 1, r = Math.round(v*10**d)/10**d || 0; return fnum(r, d); };   // sin "-0,0"
   tit.innerHTML = `Mapa de calor: variación punta a punta por período<small>${lugar} · % de variación de cada componente · rojo: subió más que el nivel general; azul: menos · la intensidad se compara dentro de cada columna · pastillas: categoría predominante de cada división (en contorno, la de menor peso)</small>`;
@@ -810,8 +810,8 @@ const bIdioma = document.getElementById("idioma");
 bIdioma.textContent = EN_ ? "ES" : "EN";
 bIdioma.onclick = () => { const u = new URL(location.href); u.searchParams.set("lang", EN_ ? "es" : "en"); location.href = u.toString(); };
 window.addEventListener("hashchange", ruta);
-// Chart.js mide las etiquetas al dibujar: esperar a Manrope evita ejes recortados.
-(document.fonts ? document.fonts.load('11px "Manrope"').catch(()=>{}) : Promise.resolve()).then(ruta);
+// Chart.js mide las etiquetas al dibujar: esperar a la letra evita ejes recortados.
+(document.fonts ? Promise.all([document.fonts.load('11px "Archivo Narrow"'),document.fonts.load('15px Archivo')]).catch(()=>{}) : Promise.resolve()).then(ruta);
 </script>
 <!-- Medicion de visitas: Cloudflare Web Analytics (sin cookies) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c58d5d2b14c147cebd409da8f1533168"}'></script>
 </body>
