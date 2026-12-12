@@ -39,6 +39,7 @@ Fecha: 2026-12-10
 Tipo: Informe de costos de AXIA citado
 Tipo EN: AXIA cost report cited
 Enlace: https://www.cronista.com/economia-politica/exportaciones-record-y-fabricas-que-cierran-la-crisis-de-un-sector-estrella/
+Logo: el-cronista.png
 ---
 
 Medio: Infobae
