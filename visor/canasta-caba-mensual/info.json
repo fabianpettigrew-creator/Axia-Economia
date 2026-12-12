@@ -1,0 +1,16 @@
+{
+ "titulo": "Canasta del hogar porteño · informe mensual",
+ "paginas": 7,
+ "archivos": [
+  "2026-11-p01.dat",
+  "2026-11-p02.dat",
+  "2026-11-p03.dat",
+  "2026-11-p04.dat",
+  "2026-11-p05.dat",
+  "2026-11-p06.dat",
+  "2026-11-p07.dat"
+ ],
+ "ancho": 1800,
+ "alto": 2648,
+ "v": 1
+}

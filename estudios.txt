@@ -71,8 +71,36 @@ Sector: Consumo y comercio minorista
 Sector EN: Consumer and retail
 Resumen: Cuántos hogares hay en cada estrato socioeconómico y cuánto ingresan, trimestre a trimestre. Entre el tercer trimestre de 2025 y el segundo de 2026 el ingreso real del hogar cayó 6,1% y, con umbrales de ingreso fijos en términos reales, el estrato Marginal sumó 442 mil hogares mientras el Medio y el Medio Bajo perdieron 629 mil. Sobre la Encuesta Permanente de Hogares del INDEC, con el ingreso corregido por subdeclaración.
 Summary: How many households are in each socioeconomic stratum and how much they earn, quarter by quarter. Between Q3 2025 and Q2 2026 real household income fell 6.1% and, with income thresholds fixed in real terms, the Marginal stratum gained 442,000 households while the Middle and Lower-middle strata lost 629,000. Based on INDEC's household survey, with income adjusted for under-reporting.
+Frecuencia: trimestral
+Relevamiento: 2T-2026
 Imagen: estratos-socioeconomicos.webp
 Visor: estratos-socioeconomicos
+---
+
+Título: Canasta en ocho ciudades argentinas
+Title: The basket in eight Argentine cities
+Año: 2026
+Sector: Consumo y comercio minorista
+Sector EN: Consumer and retail
+Frecuencia: mensual
+Resumen: Cuánto cuesta por mes la canasta de un hogar porteño de nivel medio —83 productos de alimentos, bebidas, limpieza y cuidado personal, con las mismas cantidades— en CABA, Córdoba, Santa Fe, Mar del Plata, Mendoza, Puerto Madryn, Neuquén y Ushuaia, con los precios de todos los supermercados de cada ciudad. Costo total y por rubro. En noviembre de 2026 Neuquén fue la más cara ($1.364.622) y Córdoba la más barata ($1.222.619): 11,6% de diferencia. Se actualiza todos los meses.
+Summary: What the monthly basket of a middle-income Buenos Aires household —83 food, drink, cleaning and personal care items in the same quantities— costs in Buenos Aires, Córdoba, Santa Fe, Mar del Plata, Mendoza, Puerto Madryn, Neuquén and Ushuaia, with prices from every supermarket in each city. Total cost and cost by category. In November 2026 Neuquén was the most expensive ($1,364,622) and Córdoba the cheapest ($1,222,619): an 11.6% gap. Updated every month.
+Relevamiento: 2026-11-30
+Imagen: canasta-ocho-ciudades.webp
+Visor: canasta-ocho-ciudades
+---
+
+Título: Canasta del hogar porteño: informe mensual
+Title: Buenos Aires household basket: monthly report
+Año: 2026
+Sector: Consumo y comercio minorista
+Sector EN: Consumer and retail
+Frecuencia: mensual
+Resumen: Cuánto costó en el mes la canasta de un hogar porteño de nivel medio y cuánto variaron sus precios, rubro por rubro y producto por producto, comparados con el índice de precios al consumidor (IPC) de la Ciudad de Buenos Aires. En noviembre de 2026 la canasta costó en promedio $1.280.243 (US$ 810) y sus precios subieron 1,11%; en alimentos y bebidas, 1,07% contra 0,07% del IPC de la Ciudad. Se actualiza todos los meses.
+Summary: What the monthly basket of a middle-income Buenos Aires household cost and how its prices changed, by category and by product, compared with the City of Buenos Aires consumer price index (CPI). In November 2026 the basket cost $1,280,243 on average (US$ 810) and its prices rose 1.11%; in food and drinks, 1.07% against 0.07% for the City CPI. Updated every month.
+Relevamiento: 2026-11-30
+Imagen: canasta-caba-mensual.webp
+Visor: canasta-caba-mensual
 ---
 
 Título: Canasta del hogar porteño: monitor semanal de precios

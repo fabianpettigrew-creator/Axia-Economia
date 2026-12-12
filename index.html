@@ -853,8 +853,8 @@ body{hanging-punctuation:first last}
           var f = axiaFrecuencia(o), p = String(o['relevamiento']).split('-');
           var corta = p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : o['relevamiento'];
           html += item(o['visor'] ? 'publicaciones/' + o['visor'] + '.html' : 'publicaciones/',
-            (f[0] ? f[0] + ' · ' : '') + 'relevamiento del ' + esc(corta),
-            (f[1] ? f[1] + ' · ' : '') + 'survey of ' + esc(fechaLarga(o['relevamiento'])[1]),
+            (f[0] ? f[0] + ' · ' : '') + (p.length === 3 ? 'relevamiento del ' : 'datos al ') + esc(corta),
+            (f[1] ? f[1] + ' · ' : '') + (p.length === 3 ? 'survey of ' : 'data to ') + esc(fechaLarga(o['relevamiento'])[1]),
             esc(o['titulo']), esc(o['title'] || o['titulo']));
         });
         var est = items.filter(function(o){ return !o['relevamiento']; })[0];
@@ -869,7 +869,7 @@ body{hanging-punctuation:first last}
   function axiaFrecuencia(o){
     var f = (o['frecuencia'] || '').toLowerCase();
     if (!f) f = /semanal/i.test(o['titulo'] || '') ? 'semanal' : (/todos los meses|mensual/i.test(o['resumen'] || '') ? 'mensual' : '');
-    return {semanal:['Semanal','Weekly'], mensual:['Mensual','Monthly'], diario:['Diario','Daily']}[f] || ['', ''];
+    return {semanal:['Semanal','Weekly'], mensual:['Mensual','Monthly'], trimestral:['Trimestral','Quarterly'], diario:['Diario','Daily']}[f] || ['', ''];
   }
 </script>
 <script>
@@ -1013,8 +1013,8 @@ body{hanging-punctuation:first last}
         if (!o['relevamiento']) return '';
         var f = fechaLarga(o['relevamiento']), d = 'font-weight:600;color:#17191E';
         return '<span style="display:block;margin-top:9px;font-size:13px;color:#6B6B67">' +
-          '<span data-es>&Uacute;ltimo relevamiento: <span style="' + d + '">' + esc(f[0]) + '</span></span>' +
-          '<span data-en>Latest survey: <span style="' + d + '">' + esc(f[1]) + '</span></span></span>';
+          '<span data-es>' + (f[0] === o['relevamiento'] ? '&Uacute;ltimos datos: ' : '&Uacute;ltimo relevamiento: ') + '<span style="' + d + '">' + esc(f[0]) + '</span></span>' +
+          '<span data-en>' + (f[1] === o['relevamiento'] ? 'Latest data: ' : 'Latest survey: ') + '<span style="' + d + '">' + esc(f[1]) + '</span></span></span>';
       };
       // Imagen del estudio, debajo del anio. alt vacio: el titulo esta al lado
       // y un lector de pantalla lo leeria dos veces.

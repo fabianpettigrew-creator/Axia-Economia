@@ -162,7 +162,15 @@
      56 px de margen: recien desde unos 1250 px de ventana queda aire entre los dos.
      Mas angosto, la barra tapaba el anio de los estudios y los rotulos del grafico.
      Las mismas redes estan en Contacto y en el pie. */
-  @media (max-width:1259px){#redes-flotante{display:none}}
+  /* Pantallas de 1040 a 1259 px (notebooks, o monitores con zoom): barra compacta pegada
+     al borde, de 6 a 50 px. El contenido arranca en unos 52 px a 1040 de ancho, asi que
+     no lo tapa. Mas angosto se esconde: las redes siguen en Contacto y en el pie. */
+  @media (max-width:1259px){
+    #redes-flotante{left:6px;gap:6px;padding:7px 5px}
+    #redes-flotante a{width:32px;height:32px}
+    #redes-flotante svg{width:15px;height:15px}
+  }
+  @media (max-width:1039px){#redes-flotante{display:none}}
   @media (prefers-reduced-motion:reduce){#redes-flotante{transition:none}}
 </style>
 <link rel="canonical" href="https://axiaeconomia.ar/">
@@ -302,6 +310,33 @@ body{hanging-punctuation:first last}
     <p><span data-es>Relevamientos propios que se actualizan con cada medición.</span><span data-en>Our own surveys, updated with every new round.</span></p>
     <div style="margin-top:clamp(20px,2.4vw,30px)">
       <article class="pub-fila">
+        <div><span class="pub-anio"><span data-es>Trimestral</span><span data-en>Quarterly</span></span><a href="estratos-socioeconomicos.html" tabindex="-1" aria-hidden="true"><img class="pub-mini" src="../portadas/mini/estratos-socioeconomicos.webp" width="240" height="240" loading="lazy" decoding="async" alt=""></a></div>
+        <div>
+          <h3><a href="estratos-socioeconomicos.html"><span data-es>Los estratos socioeconómicos, del 3T-2025 al 2T-2026</span><span data-en>Socioeconomic strata, Q3 2025 to Q2 2026</span></a></h3>
+          <span class="sec"><span data-es>Consumo y comercio minorista</span><span data-en>Consumer and retail</span></span>
+          <span class="pub-rel"><span data-es>Últimos datos: 2T-2026</span><span data-en>Latest data: 2T-2026</span></span>
+        </div>
+        <p><span data-es>Cuántos hogares hay en cada estrato socioeconómico y cuánto ingresan, trimestre a trimestre. Entre el tercer trimestre de 2025 y el segundo de 2026 el ingreso real del hogar cayó 6,1% y, con umbrales de ingreso fijos en términos reales, el estrato Marginal sumó 442 mil hogares mientras el Medio y el Medio Bajo perdieron 629 mil. Sobre la Encuesta Permanente de Hogares del INDEC, con el ingreso corregido por subdeclaración.</span><span data-en>How many households are in each socioeconomic stratum and how much they earn, quarter by quarter. Between Q3 2025 and Q2 2026 real household income fell 6.1% and, with income thresholds fixed in real terms, the Marginal stratum gained 442,000 households while the Middle and Lower-middle strata lost 629,000. Based on INDEC&#x27;s household survey, with income adjusted for under-reporting.</span></p>
+      </article>
+      <article class="pub-fila">
+        <div><span class="pub-anio"><span data-es>Mensual</span><span data-en>Monthly</span></span><a href="canasta-ocho-ciudades.html" tabindex="-1" aria-hidden="true"><img class="pub-mini" src="../portadas/mini/canasta-ocho-ciudades.webp" width="240" height="240" loading="lazy" decoding="async" alt=""></a></div>
+        <div>
+          <h3><a href="canasta-ocho-ciudades.html"><span data-es>Canasta en ocho ciudades argentinas</span><span data-en>The basket in eight Argentine cities</span></a></h3>
+          <span class="sec"><span data-es>Consumo y comercio minorista</span><span data-en>Consumer and retail</span></span>
+          <span class="pub-rel"><span data-es>Último relevamiento: 30 de noviembre de 2026</span><span data-en>Latest survey: 30 November 2026</span></span>
+        </div>
+        <p><span data-es>Cuánto cuesta por mes la canasta de un hogar porteño de nivel medio —83 productos de alimentos, bebidas, limpieza y cuidado personal, con las mismas cantidades— en CABA, Córdoba, Santa Fe, Mar del Plata, Mendoza, Puerto Madryn, Neuquén y Ushuaia, con los precios de todos los supermercados de cada ciudad. Costo total y por rubro. En noviembre de 2026 Neuquén fue la más cara ($1.364.622) y Córdoba la más barata ($1.222.619): 11,6% de diferencia. Se actualiza todos los meses.</span><span data-en>What the monthly basket of a middle-income Buenos Aires household —83 food, drink, cleaning and personal care items in the same quantities— costs in Buenos Aires, Córdoba, Santa Fe, Mar del Plata, Mendoza, Puerto Madryn, Neuquén and Ushuaia, with prices from every supermarket in each city. Total cost and cost by category. In November 2026 Neuquén was the most expensive ($1,364,622) and Córdoba the cheapest ($1,222,619): an 11.6% gap. Updated every month.</span></p>
+      </article>
+      <article class="pub-fila">
+        <div><span class="pub-anio"><span data-es>Mensual</span><span data-en>Monthly</span></span><a href="canasta-caba-mensual.html" tabindex="-1" aria-hidden="true"><img class="pub-mini" src="../portadas/mini/canasta-caba-mensual.webp" width="240" height="240" loading="lazy" decoding="async" alt=""></a></div>
+        <div>
+          <h3><a href="canasta-caba-mensual.html"><span data-es>Canasta del hogar porteño: informe mensual</span><span data-en>Buenos Aires household basket: monthly report</span></a></h3>
+          <span class="sec"><span data-es>Consumo y comercio minorista</span><span data-en>Consumer and retail</span></span>
+          <span class="pub-rel"><span data-es>Último relevamiento: 30 de noviembre de 2026</span><span data-en>Latest survey: 30 November 2026</span></span>
+        </div>
+        <p><span data-es>Cuánto costó en el mes la canasta de un hogar porteño de nivel medio y cuánto variaron sus precios, rubro por rubro y producto por producto, comparados con el índice de precios al consumidor (IPC) de la Ciudad de Buenos Aires. En noviembre de 2026 la canasta costó en promedio $1.280.243 (US$ 810) y sus precios subieron 1,11%; en alimentos y bebidas, 1,07% contra 0,07% del IPC de la Ciudad. Se actualiza todos los meses.</span><span data-en>What the monthly basket of a middle-income Buenos Aires household cost and how its prices changed, by category and by product, compared with the City of Buenos Aires consumer price index (CPI). In November 2026 the basket cost $1,280,243 on average (US$ 810) and its prices rose 1.11%; in food and drinks, 1.07% against 0.07% for the City CPI. Updated every month.</span></p>
+      </article>
+      <article class="pub-fila">
         <div><span class="pub-anio"><span data-es>Semanal</span><span data-en>Weekly</span></span><a href="canasta-caba-semanal.html" tabindex="-1" aria-hidden="true"><img class="pub-mini" src="../portadas/mini/canasta-caba-semanal.webp" width="240" height="240" loading="lazy" decoding="async" alt=""></a></div>
         <div>
           <h3><a href="canasta-caba-semanal.html"><span data-es>Canasta del hogar porteño: monitor semanal de precios</span><span data-en>Buenos Aires household basket: weekly price monitor</span></a></h3>
@@ -330,14 +365,6 @@ body{hanging-punctuation:first last}
           <span class="sec"><span data-es>Agro y agroindustria</span><span data-en>Agriculture and agribusiness</span></span>
         </div>
         <p><span data-es>Cómo evolucionaron los precios internos de los granos y de la hacienda frente a sus costos de producción, el dólar oficial y la inflación, entre octubre de 2025 y septiembre de 2026. La soja y el maíz subieron 15,8% y 15,2%, por debajo de la inflación (30,3%) y de sus costos, que AXIA estima en 21,1%; el trigo acompañó a la inflación y el girasol subió 58,5%. Los insumos importados siguieron al dólar (+5,7%), mientras combustibles y fletes subieron 48,0% y 36,8%. En ganadería, el novillo de Cañuelas subió 28,2%, apenas por encima de sus costos (23,7%).</span><span data-en>How domestic grain and cattle prices moved against production costs, the official exchange rate and inflation between October 2025 and September 2026. Soybean and maize prices rose 15.8% and 15.2%, below inflation (30.3%) and below their costs, estimated by AXIA at 21.1%; wheat kept pace with inflation and sunflower rose 58.5%. Imported inputs tracked the dollar (+5.7%), while fuel and freight rose 48.0% and 36.8%. In cattle, the Cañuelas steer price rose 28.2%, just above its costs (23.7%).</span></p>
-      </article>
-      <article class="pub-fila">
-        <div><span class="pub-anio">2026</span><a href="estratos-socioeconomicos.html" tabindex="-1" aria-hidden="true"><img class="pub-mini" src="../portadas/mini/estratos-socioeconomicos.webp" width="240" height="240" loading="lazy" decoding="async" alt=""></a></div>
-        <div>
-          <h3><a href="estratos-socioeconomicos.html"><span data-es>Los estratos socioeconómicos, del 3T-2025 al 2T-2026</span><span data-en>Socioeconomic strata, Q3 2025 to Q2 2026</span></a></h3>
-          <span class="sec"><span data-es>Consumo y comercio minorista</span><span data-en>Consumer and retail</span></span>
-        </div>
-        <p><span data-es>Cuántos hogares hay en cada estrato socioeconómico y cuánto ingresan, trimestre a trimestre. Entre el tercer trimestre de 2025 y el segundo de 2026 el ingreso real del hogar cayó 6,1% y, con umbrales de ingreso fijos en términos reales, el estrato Marginal sumó 442 mil hogares mientras el Medio y el Medio Bajo perdieron 629 mil. Sobre la Encuesta Permanente de Hogares del INDEC, con el ingreso corregido por subdeclaración.</span><span data-en>How many households are in each socioeconomic stratum and how much they earn, quarter by quarter. Between Q3 2025 and Q2 2026 real household income fell 6.1% and, with income thresholds fixed in real terms, the Marginal stratum gained 442,000 households while the Middle and Lower-middle strata lost 629,000. Based on INDEC&#x27;s household survey, with income adjusted for under-reporting.</span></p>
       </article>
       <article class="pub-fila">
         <div><span class="pub-anio">2026</span><a href="langostino-argentino.html" tabindex="-1" aria-hidden="true"><img class="pub-mini" src="../portadas/mini/langostino-argentino.webp" width="240" height="240" loading="lazy" decoding="async" alt=""></a></div>
