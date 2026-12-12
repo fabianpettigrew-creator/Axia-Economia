@@ -1,20 +1,20 @@
 {
- "edicion": "Octubre 2026",
- "numero": "10",
- "corte": "17 de octubre de 2026",
- "titular": "La actividad tuvo en julio su peor mes desde 2020 y el riesgo país volvió a subir",
- "bajada": "El EMAE cayó 2,9% mensual, con industria, comercio y construcción en baja. La inflación subió a 1,9% en septiembre por estacionales y regulados, el riesgo país subió 133 pb en un mes y el BCRA casi dejó de comprar dólares.",
+ "edicion": "Noviembre 2026",
+ "numero": "11",
+ "corte": "30 de noviembre de 2026",
+ "titular": "La economía habría entrado en recesión técnica y AXIA proyecta un 2027 de crecimiento bajo",
+ "bajada": "El PIB habría caído 1,8% en el tercer trimestre, la segunda baja seguida; el INDEC publica el dato oficial el 16 de diciembre. Nuestro pronóstico de crecimiento es de 0,8% para 2026 y de 0,9% para 2027, cuando el mercado espera 1,7%. La inflación subió a 2,2% en octubre y el riesgo país cerró noviembre en 985 pb, después de superar los 1.000 puntos.",
  "url": "boletin/",
  "indicadores": [
   {
    "etiqueta": "Actividad (EMAE)",
-   "valor": "−2,9%",
-   "detalle": "mensual s.e. · jul-26"
+   "valor": "+1,1%",
+   "detalle": "mensual s.e. · sep-26"
   },
   {
    "etiqueta": "Inflación (IPC)",
-   "valor": "1,9%",
-   "detalle": "mensual · sep-26"
+   "valor": "2,2%",
+   "detalle": "mensual · oct-26"
   },
   {
    "etiqueta": "Desocupación",
@@ -23,10 +23,10 @@
   },
   {
    "etiqueta": "Saldo comercial",
-   "valor": "US$ 18.249 M",
-   "detalle": "acumulado · ago-26"
+   "valor": "US$ 24.568 M",
+   "detalle": "acumulado · oct-26"
   }
  ],
- "titular_en": "Activity had its worst month since 2020 in July and country risk rose again",
- "bajada_en": "The monthly activity index (EMAE) fell 2.9%, with industry, retail and construction down. Inflation rose to 1.9% in September on seasonal and regulated prices, country risk climbed 133 bp in a month and the central bank almost stopped buying dollars."
+ "titular_en": "The economy likely entered a technical recession and AXIA forecasts low growth for 2027",
+ "bajada_en": "GDP likely fell 1.8% in the third quarter, its second straight decline; INDEC releases the official figure on December 16. Our growth forecast is 0.8% for 2026 and 0.9% for 2027, against a market consensus of 1.7%. Inflation rose to 2.2% in October and country risk closed November at 985 basis points, after moving above 1,000."
 }
