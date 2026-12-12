@@ -75,6 +75,19 @@ Imagen: estratos-socioeconomicos.webp
 Visor: estratos-socioeconomicos
 ---
 
+Título: Canasta en ocho ciudades argentinas
+Title: The basket in eight Argentine cities
+Año: 2026
+Sector: Consumo y comercio minorista
+Sector EN: Consumer and retail
+Frecuencia: mensual
+Resumen: Cuánto cuesta por mes la canasta de un hogar porteño de nivel medio —83 productos de alimentos, bebidas, limpieza y cuidado personal, con las mismas cantidades— en CABA, Córdoba, Santa Fe, Mar del Plata, Mendoza, Puerto Madryn, Neuquén y Ushuaia, con los precios de todos los supermercados de cada ciudad. Costo total y por rubro. En noviembre de 2026 Neuquén fue la más cara ($1.364.622) y Córdoba la más barata ($1.222.619): 11,6% de diferencia. Se actualiza todos los meses.
+Summary: What the monthly basket of a middle-income Buenos Aires household —83 food, drink, cleaning and personal care items in the same quantities— costs in Buenos Aires, Córdoba, Santa Fe, Mar del Plata, Mendoza, Puerto Madryn, Neuquén and Ushuaia, with prices from every supermarket in each city. Total cost and cost by category. In November 2026 Neuquén was the most expensive ($1,364,622) and Córdoba the cheapest ($1,222,619): an 11.6% gap. Updated every month.
+Relevamiento: 2026-11-30
+Imagen: canasta-ocho-ciudades.webp
+Visor: canasta-ocho-ciudades
+---
+
 Título: Canasta del hogar porteño: monitor semanal de precios
 Title: Buenos Aires household basket: weekly price monitor
 Año: 2026
@@ -98,14 +111,15 @@ Imagen: langostino-argentino.webp
 Visor: langostino-argentino
 ---
 
-Título: Cuánto cuesta llenar el mismo changuito en cuatro ciudades
-Title: What the same basket of goods costs in four cities
+Título: Canasta en ciudades del mundo
+Title: The basket in cities around the world
 Año: 2026
 Sector: Consumo y comercio minorista
 Sector EN: Consumer and retail
-Resumen: Índice de canasta de consumo hogareña: 61 ítems de alimentos, limpieza y cuidado personal, con cantidades físicas constantes y precios relevados en CABA, Madrid, São Paulo y Miami. Se actualiza todos los meses.
-Summary: Household consumption basket index: 61 food, cleaning and personal care items, with constant physical quantities and prices surveyed in Buenos Aires, Madrid, São Paulo and Miami. Updated every month.
-Relevamiento: 2026-10-31
+Frecuencia: mensual
+Resumen: Cuánto cuesta por mes la misma canasta de un hogar porteño de nivel medio en CABA, Madrid y São Paulo: 61 productos de alimentos, limpieza y cuidado personal, con las mismas cantidades, y precios que AXIA releva cada semana en supermercados de cada ciudad. Costo en dólares y variación de precios en moneda local. En noviembre de 2026 São Paulo fue la más cara (US$ 643 por mes), CABA costó US$ 518 y Madrid US$ 502; los precios de la canasta subieron 0,9% en CABA, 0,2% en Madrid y 0,3% en São Paulo. Se actualiza todos los meses.
+Summary: What the same monthly basket of a middle-income Buenos Aires household costs in Buenos Aires, Madrid and São Paulo: 61 food, cleaning and personal care items in the same quantities, with prices AXIA surveys every week in each city's supermarkets. Cost in US dollars and price change in local currency. In November 2026 São Paulo was the most expensive (US$ 643 a month), Buenos Aires cost US$ 518 and Madrid US$ 502; basket prices rose 0.9% in Buenos Aires, 0.2% in Madrid and 0.3% in São Paulo. Updated every month.
+Relevamiento: 2026-11-28
 Imagen: canasta-cuatro-ciudades.webp
 Visor: canasta-cuatro-ciudades
 ---

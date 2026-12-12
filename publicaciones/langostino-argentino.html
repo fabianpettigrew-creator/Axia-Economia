@@ -159,7 +159,15 @@
      56 px de margen: recien desde unos 1250 px de ventana queda aire entre los dos.
      Mas angosto, la barra tapaba el anio de los estudios y los rotulos del grafico.
      Las mismas redes estan en Contacto y en el pie. */
-  @media (max-width:1259px){#redes-flotante{display:none}}
+  /* Pantallas de 1040 a 1259 px (notebooks, o monitores con zoom): barra compacta pegada
+     al borde, de 6 a 50 px. El contenido arranca en unos 52 px a 1040 de ancho, asi que
+     no lo tapa. Mas angosto se esconde: las redes siguen en Contacto y en el pie. */
+  @media (max-width:1259px){
+    #redes-flotante{left:6px;gap:6px;padding:7px 5px}
+    #redes-flotante a{width:32px;height:32px}
+    #redes-flotante svg{width:15px;height:15px}
+  }
+  @media (max-width:1039px){#redes-flotante{display:none}}
   @media (prefers-reduced-motion:reduce){#redes-flotante{transition:none}}
 </style>
 <link rel="canonical" href="https://axiaeconomia.ar/">
