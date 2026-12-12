@@ -1,13 +1,17 @@
 {
- "titulo": "Canasta de consumo hogareña en cuatro ciudades",
- "paginas": 6,
+ "titulo": "Canasta en ciudades del mundo",
+ "paginas": 10,
  "archivos": [
-  "p01.dat",
-  "p02.dat",
-  "p03.dat",
-  "p04.dat",
-  "p05.dat",
-  "p06.dat"
+  "2026-11-p01.dat",
+  "2026-11-p02.dat",
+  "2026-11-p03.dat",
+  "2026-11-p04.dat",
+  "2026-11-p05.dat",
+  "2026-11-p06.dat",
+  "2026-11-p07.dat",
+  "2026-11-p08.dat",
+  "2026-11-p09.dat",
+  "2026-11-p10.dat"
  ],
  "ancho": 1800,
  "alto": 1054,
