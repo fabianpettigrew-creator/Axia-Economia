@@ -136,7 +136,7 @@ Sector EN: Consumer and retail
 Frecuencia: mensual
 Resumen: Cuánto cuesta por mes la misma canasta de un hogar porteño de nivel medio en CABA, Madrid, São Paulo y Miami: 61 productos de alimentos, limpieza y cuidado personal, con las mismas cantidades y precios relevados por AXIA en supermercados de cada ciudad. Costo en dólares y variación de precios en moneda local. En noviembre de 2026 Miami costó US$ 891 por mes, 1,8 veces lo que Madrid (US$ 502); São Paulo, US$ 643 y CABA, US$ 518. Se actualiza todos los meses.
 Summary: What the same monthly basket of a middle-income Buenos Aires household costs in Buenos Aires, Madrid, São Paulo and Miami: 61 food, cleaning and personal care items in the same quantities, with prices surveyed by AXIA in each city's supermarkets. Cost in US dollars and price change in local currency. In November 2026 Miami cost US$ 891 a month, 1.8 times Madrid (US$ 502); São Paulo, US$ 643 and Buenos Aires, US$ 518. Updated every month.
-Relevamiento: 2026-11-28
+Relevamiento: 2026-11-30
 Imagen: canasta-cuatro-ciudades.webp
 Visor: canasta-cuatro-ciudades
 ---
