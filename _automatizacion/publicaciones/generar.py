@@ -83,6 +83,8 @@ def relevamiento(e):
     if not e.get("relevamiento"):
         return ""
     es, en = fecha_larga(e["relevamiento"])
+    if es == e["relevamiento"]:   # no es una fecha (por ejemplo, un trimestre: 2T-2026)
+        return dos_idiomas("Últimos datos: " + es, "Latest data: " + en)
     return dos_idiomas("Último relevamiento: " + es, "Latest survey: " + en)
 
 
@@ -313,7 +315,7 @@ def frecuencia(e):
             f = "semanal"
         elif "todos los meses" in e.get("resumen", "").lower() or "mensual" in e.get("resumen", "").lower():
             f = "mensual"
-    return {"semanal": ("Semanal", "Weekly"), "mensual": ("Mensual", "Monthly"), "diario": ("Diario", "Daily")}.get(f)
+    return {"semanal": ("Semanal", "Weekly"), "mensual": ("Mensual", "Monthly"), "trimestral": ("Trimestral", "Quarterly"), "diario": ("Diario", "Daily")}.get(f)
 
 
 def filas_de(estudios):
