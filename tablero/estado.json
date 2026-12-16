@@ -1,10 +1,9 @@
 {
- "actualizado": "2026-12-16 07:21",
+ "actualizado": "2026-12-16 10:33",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
   "brl",
-  "bvsp",
   "cny",
   "cobre",
   "dxy",
@@ -50,7 +49,6 @@
   "sal_priv",
   "sal_pub",
   "salarios",
-  "spx",
   "super",
   "ucii",
   "ucii_alim",
@@ -73,6 +71,6 @@
  ],
  "series_con_dato_nuevo_del_indec": [],
  "otros_avisos": [
-  "AVISO: no se pudo leer el indice de BYMA: 'date'"
+  "AVISO: BYMA todavia no tiene el cierre del Merval de 2026-12-16"
  ]
 }
