@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17 00:43",
+ "actualizado": "2026-12-17 05:41",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "a_alua",
@@ -105,6 +105,7 @@
  ],
  "series_con_dato_nuevo_del_indec": [],
  "otros_avisos": [
-  "AVISO: apis.datos.gob.ar no respondió; sus series se toman del día anterior"
+  "AVISO: apis.datos.gob.ar no respondió; sus series se toman del día anterior",
+  "AVISO: no se pudo leer el indice de BYMA: 'date'"
  ]
 }
