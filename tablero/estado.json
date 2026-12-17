@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-16 19:20",
+ "actualizado": "2026-12-16 23:56",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
@@ -21,6 +21,7 @@
   "expo",
   "financiero",
   "gas_hh",
+  "icc",
   "impo",
   "intereses",
   "ipc",
@@ -91,26 +92,11 @@
   "x_moi",
   "x_pp"
  ],
- "series_con_dato_nuevo_del_indec": [
-  "salarios con dato a 2026-10 (la API llegaba a 2026-09)",
-  "sal_priv con dato a 2026-10 (la API llegaba a 2026-09)",
-  "sal_pub con dato a 2026-10 (la API llegaba a 2026-09)",
-  "sal_nreg con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_alim con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_tabaco con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_textil con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_papel con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_edicion con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_refinacion con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_quimicos con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_caucho con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_minerales con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_metales con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_automotriz con dato a 2026-10 (la API llegaba a 2026-09)",
-  "ucii_metalmec con dato a 2026-10 (la API llegaba a 2026-09)"
- ],
+ "series_con_dato_nuevo_del_indec": [],
  "otros_avisos": [
-  "AVISO: apis.datos.gob.ar no respondió; sus series se toman del día anterior"
+  "AVISO: apis.datos.gob.ar no respondió; sus series se toman del día anterior",
+  "AVISO: no se pudo bajar icc (indec_api icc): HTTPSConnectionPool(host='api.indec.gob.ar', port=443): Read timed out. (read timeout=90)",
+  "AVISO: INDEC IPC: la API del INDEC no respondió (ReadTimeout: HTTPSConnectionPool(host='api.indec.gob.ar', port=443): Read timed out. (read timeout=90)); se usa el archivo",
+  "AVISO: INDEC EMAE: la API del INDEC no respondió (ReadTimeout: HTTPSConnectionPool(host='api.indec.gob.ar', port=443): Read timed out. (read timeout=90)); se usa el archivo"
  ]
 }
