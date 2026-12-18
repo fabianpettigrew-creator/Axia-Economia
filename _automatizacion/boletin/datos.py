@@ -188,6 +188,68 @@ def api_energia(ident: str) -> pd.Series:
     return pd.to_numeric(_ENERGIA[archivo][col], errors="coerce").dropna()[DESDE:]
 
 
+# ---------- SIPA directo de la Secretaría de Trabajo (18/12/2026)
+# La serie de datos.gob.ar (151.1) se actualiza semanas después de que Trabajo publica su informe mensual
+# (septiembre 2026: Trabajo lo publicó el 9/12 y datos.gob.ar recién el 18/12). Ahora se lee el anexo
+# estadístico del informe "Situación y evolución del trabajo registrado" (trabajoregistrado_AAMM_estadisticas.xlsx),
+# cuadro T.2.2 (sin estacionalidad, en miles). En el catálogo el id sigue siendo el de datos.gob.ar: si la
+# página de Trabajo no responde o cambia de formato, la serie se baja de ahí como antes, con aviso.
+TRABAJO_PAGINA = "https://www.argentina.gob.ar/trabajo/estadisticas"
+TRABAJO_COLUMNAS = {"151.1_AARIADOTAC_2012_M_26": "Empleo asalariado en el sector privado",
+                    "151.1_TL_SIN_TAC_2012_M_15": "Total"}
+_TRABAJO: dict[str, pd.DataFrame] = {}   # el Excel se baja una sola vez por corrida
+_MESES = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
+          "jul": 7, "ago": 8, "sep": 9, "oct": 10, "nov": 11, "dic": 12}
+
+
+def _fecha_trabajo(v):
+    """Las filas del cuadro traen fechas de Excel y, en los meses provisorios, texto tipo "sep-26*"."""
+    if isinstance(v, (pd.Timestamp, dt.datetime, dt.date)):
+        return pd.Timestamp(v).to_period("M").to_timestamp()
+    m = re.match(r"\s*([a-z]{3})\w*[-/ ](\d{2,4})", str(v).lower())
+    if m and m.group(1) in _MESES:
+        anio = int(m.group(2))
+        return pd.Timestamp(anio + 2000 if anio < 100 else anio, _MESES[m.group(1)], 1)
+    return None
+
+
+def _cuadro_trabajo() -> pd.DataFrame:
+    if "T.2.2" not in _TRABAJO:
+        pagina = _get(TRABAJO_PAGINA, {}, headers=H, intentos=2).text
+        vinculos = set(re.findall(r'https://www\.argentina\.gob\.ar/sites/default/files/'
+                                  r'trabajoregistrado_(\d{4})_estadisticas\.xlsx', pagina))
+        if not vinculos:
+            raise RuntimeError("la página de Trabajo no tiene el anexo trabajoregistrado_AAMM_estadisticas.xlsx")
+        aamm = max(vinculos)
+        url = f"https://www.argentina.gob.ar/sites/default/files/trabajoregistrado_{aamm}_estadisticas.xlsx"
+        x = pd.read_excel(io.BytesIO(_get(url, {}, headers=H, intentos=2).content), sheet_name="T.2.2", header=None)
+        fila_t = next(i for i in range(10) if str(x.iat[i, 0]).strip().lower().startswith("per"))
+        cols = {c: re.sub(r"\s+", " ", str(x.iat[fila_t, c])).strip() for c in range(1, x.shape[1])}
+        filas = {}
+        for i in range(fila_t + 1, len(x)):
+            f = _fecha_trabajo(x.iat[i, 0])
+            if f is not None:
+                filas[f] = {cols[c]: pd.to_numeric(x.iat[i, c], errors="coerce") for c in cols}
+        df = pd.DataFrame.from_dict(filas, orient="index").sort_index()
+        if df.empty or "Total" not in df or "Empleo asalariado en el sector privado" not in df:
+            raise RuntimeError("el cuadro T.2.2 de Trabajo cambió de formato")
+        _TRABAJO["T.2.2"] = df
+        print(f"   SIPA: anexo de Trabajo {aamm}, último dato {df.index[-1]:%Y-%m}")
+    return _TRABAJO["T.2.2"]
+
+
+def api_trabajo(sid: str) -> pd.Series:
+    """Serie del SIPA del informe mensual de Trabajo; si falla, la misma serie de datos.gob.ar."""
+    try:
+        s = _cuadro_trabajo()[TRABAJO_COLUMNAS[sid]].dropna().astype(float)
+        if len(s) < 100:
+            raise RuntimeError(f"el cuadro trae solo {len(s)} meses")
+        return s[DESDE:]
+    except Exception as e:  # noqa: BLE001
+        print(f"AVISO: SIPA de Trabajo no disponible ({type(e).__name__}: {e}); se usa datos.gob.ar")
+        return api_series([sid])[sid].dropna()
+
+
 # ---------- Datos cargados a mano (datos_locales/), para lo que no tiene descarga automática: por ejemplo la
 # producción minera que publica CAEM una vez por año. En el catálogo el id es "archivo:columna".
 DATOS_LOCALES = AQUI.parent / "datos_locales"
@@ -348,7 +410,8 @@ def descargar() -> pd.DataFrame:
     fetch = {"bcra": lambda i: api_bcra(int(i)), "fred": api_fred, "yahoo": api_yahoo,
              "argdatos": api_argdatos, "libro": lambda i: pobreza(), "byma": lambda i: merval_msci(),
              "indec_api": lambda i: __import__("indec_api").serie(i),   # API del INDEC (02/11/2026)
-             "energia": api_energia, "local": api_local}                # Agro, Minería y Energía (10/11/2026)
+             "energia": api_energia, "local": api_local,
+             "trabajo": api_trabajo}                                    # SIPA de Trabajo (18/12/2026)                # Agro, Minería y Energía (10/11/2026)
     for clave, fila in cat[cat.fuente != "series"].iterrows():
         try:
             agregar(clave, fetch[fila.fuente](fila.id))
