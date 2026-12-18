@@ -73,8 +73,8 @@ salarios,series,M,149.1_TL_INDIIOS_OCTU_0_21,Índice de salarios,índice oct-16=
 sal_priv,series,M,149.1_SOR_PRIADO_OCTU_0_25,Salarios registrados privados,índice oct-16=100,laboral,INDEC
 sal_pub,series,M,149.1_SOR_PUBICO_OCTU_0_14,Salarios registrados públicos,índice oct-16=100,laboral,INDEC
 sal_nreg,series,M,149.1_SOR_PRIADO_OCTU_0_28,Salarios no registrados,índice oct-16=100,laboral,INDEC
-sipa_priv,series,M,151.1_AARIADOTAC_2012_M_26,Asalariados registrados privados (s.e.),miles,laboral,SIPA
-sipa_tot,series,M,151.1_TL_SIN_TAC_2012_M_15,Trabajadores registrados (s.e.),miles,laboral,SIPA
+sipa_priv,trabajo,M,151.1_AARIADOTAC_2012_M_26,Asalariados registrados privados (s.e.),miles,laboral,SIPA
+sipa_tot,trabajo,M,151.1_TL_SIN_TAC_2012_M_15,Trabajadores registrados (s.e.),miles,laboral,SIPA
 eph_desoc,series,T,42.3_EPH_PUNTUATAL_0_M_30,Tasa de desocupación,proporción,laboral,INDEC (EPH)
 eph_empleo,series,T,42.3_EPH_PUNTUATAL_0_M_24,Tasa de empleo,proporción,laboral,INDEC (EPH)
 eph_activ,series,T,42.3_EPH_PUNTUATAL_0_M_27,Tasa de actividad,proporción,laboral,INDEC (EPH)
