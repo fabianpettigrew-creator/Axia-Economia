@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19 00:17",
+ "actualizado": "2026-12-19 05:25",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "a_alua",
@@ -91,6 +91,7 @@
  "otros_avisos": [
   "AVISO: no se pudo bajar fed (fred DFF): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2015-01-01",
   "AVISO: no se pudo bajar ust2 (fred DGS2): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2015-01-01",
-  "AVISO: no se pudo bajar ust10 (fred DGS10): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2015-01-01"
+  "AVISO: no se pudo bajar ust10 (fred DGS10): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2015-01-01",
+  "AVISO: no se pudo leer el indice de BYMA: 'date'"
  ]
 }
