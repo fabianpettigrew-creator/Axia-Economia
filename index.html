@@ -35,8 +35,9 @@
   /* Imagen AXIA 2027 */
   h1,h2,h3{font-family:Archivo,Arial,sans-serif}
   main a[style*="font-weight"],main button,#menu-btn,#lang{font-family:Archivo,Arial,sans-serif !important}
-  .btn{display:inline-block;font-family:Archivo,Arial,sans-serif;font-weight:600;font-size:16px;padding:14px 22px;border-radius:2px;text-decoration:none}
-  .btn-a{background:#17191E;color:#FFFFFF}.btn-a:hover{background:#2E5E8C;color:#FFFFFF}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:Archivo,Arial,sans-serif;font-weight:600;font-size:16px;padding:14px 24px;border:1px solid transparent;border-radius:999px;text-decoration:none}
+  .btn .fl{width:16px;height:12px;flex:none;transition:transform .15s ease}.btn:hover .fl{transform:translateX(3px)}
+  .btn-a{background:#17191E;border-color:#17191E;color:#FFFFFF}.btn-a:hover{background:#2E5E8C;border-color:#2E5E8C;color:#FFFFFF}
   .btn-b{border:1px solid #17191E;color:#17191E}.btn-b:hover{border-color:#2E5E8C;color:#2E5E8C}
   .ult-item:hover .ult-tit{color:#2E5E8C}
 
@@ -277,8 +278,8 @@ body{hanging-punctuation:first last}
             <span data-en>We help companies and organizations anticipate the economic outlook, understand their markets, assess investments and compete in international trade.</span>
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">
-            <a class="btn btn-a" href="#contacto"><span data-es>Escríbanos</span><span data-en>Get in touch</span></a>
-            <a class="btn btn-b" href="tablero/"><span data-es>Ver el Monitor Macro</span><span data-en>Open the Macro Monitor</span></a>
+            <a class="btn btn-a" href="#contacto"><span data-es>Escríbanos</span><span data-en>Get in touch</span><svg class="fl" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M1 7h15M10 1.5 16 7l-6 5.5"/></svg></a>
+            <a class="btn btn-b" href="tablero/"><span data-es>Ver el Monitor Macro</span><span data-en>Open the Macro Monitor</span><svg class="fl" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M1 7h15M10 1.5 16 7l-6 5.5"/></svg></a>
           </div>
           <p style="margin-top:30px;font-family:'Archivo Narrow','Arial Narrow',sans-serif;font-size:15px;color:#6B6B67"><span data-es>Más de 25 años de experiencia · Cinco líneas de trabajo · Sede en Buenos Aires, Argentina</span><span data-en>Over 25 years of experience · Five practice areas · Based in Buenos Aires, Argentina</span></p>
         </div>
