@@ -174,7 +174,7 @@ ESTILO_PAGINA = """
       .pub-portada{max-width:420px;order:-1}
     }
     .pub-acciones{margin-top:clamp(28px,3.4vw,40px);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-    .pub-boton{font-family:Archivo, Arial, sans-serif;display:inline-flex;align-items:center;gap:9px;border:1px solid #17191E;border-radius:2px;color:#17191E;font-size:14px;font-weight:600;padding:11px 18px;text-decoration:none;background:none}
+    .pub-boton{font-family:Archivo, Arial, sans-serif;display:inline-flex;align-items:center;gap:9px;border:1px solid #17191E;border-radius:999px;color:#17191E;font-size:14px;font-weight:600;padding:11px 20px;text-decoration:none;background:none}
     .pub-boton:hover{background:#17191E;border-color:#17191E;color:#fff}
     .pub-nota{margin-top:clamp(36px,4vw,52px);padding-top:22px;border-top:1px solid #DCDCD8;font-size:14px;color:#6B6B67;text-wrap:pretty}
     .pub-lista{max-width:1160px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,56px)}
@@ -262,7 +262,7 @@ def cuerpo_estudio(e):
         acciones.append(
             '<a class="pub-boton" href="../estudios/{a}" target="_blank" rel="noopener">↓ {n}</a>'
             .format(a=esc(archivo), n=esc(archivo)))
-    acciones.append('<a class="pub-boton" href="../#contacto">{}</a>'.format(
+    acciones.append('<a class="pub-boton" href="../#contacto">{}<svg width="14" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M1 7h15M10 1.5 16 7l-6 5.5"/></svg></a>'.format(
         dos_idiomas("Consultar por este estudio", "Ask about this study")))
 
     return """  <article class="pub-envoltorio">
