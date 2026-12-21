@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21 00:10",
+ "actualizado": "2026-12-21 19:05",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
@@ -15,7 +15,6 @@
   "eph_empleo",
   "eurusd",
   "expo",
-  "fed",
   "gas_hh",
   "impo",
   "ipc",
@@ -67,19 +66,31 @@
   "ucii_refinacion",
   "ucii_tabaco",
   "ucii_textil",
-  "ust10",
-  "ust2",
   "wti",
   "x_cye",
   "x_moa",
   "x_moi",
   "x_pp"
  ],
- "series_con_dato_nuevo_del_indec": [],
- "otros_avisos": [
-  "AVISO: no se pudo bajar fed (fred DFF): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2015-01-01",
-  "AVISO: no se pudo bajar ust2 (fred DGS2): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2015-01-01",
-  "AVISO: no se pudo bajar ust10 (fred DGS10): 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2015-01-01",
-  "AVISO: no se pudo leer el indice de BYMA: 'date'"
- ]
+ "series_con_dato_nuevo_del_indec": [
+  "emae con dato a 2026-10 (la API llegaba a 2026-09)",
+  "emae_de con dato a 2026-10 (la API llegaba a 2026-09)",
+  "emae_tc con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_agro con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_pesca con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_minas con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_ind con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_egas con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_const con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_com con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_hot con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_trans con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_fin con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_inmo con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_adm con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_ens con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_salud con dato a 2026-10 (la API llegaba a 2026-09)",
+  "s_otros con dato a 2026-10 (la API llegaba a 2026-09)"
+ ],
+ "otros_avisos": []
 }
