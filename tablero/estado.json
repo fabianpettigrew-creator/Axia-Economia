@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22 06:16",
+ "actualizado": "2026-12-22 17:27",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
@@ -74,6 +74,6 @@
  ],
  "series_con_dato_nuevo_del_indec": [],
  "otros_avisos": [
-  "AVISO: no se pudo leer el indice de BYMA: HTTPSConnectionPool(host='open.bymadata.com.ar', port=443): Max retries exceeded with url: /vanoms-be-core/rest/api/bymadata/free/index-price (Caused by ConnectTimeoutError(<HTTPSConnection(host='open.bymadata.com.ar', port=443) at 0x7f8bd9082d50>, 'Connection to open.bymadata.com.ar timed out. (connect timeout=90)'))"
+  "AVISO: BYMA todavia no tiene el cierre del Merval de 2026-12-22"
  ]
 }
