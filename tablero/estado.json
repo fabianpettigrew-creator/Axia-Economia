@@ -1,7 +1,19 @@
 {
- "actualizado": "2026-12-21 19:05",
+ "actualizado": "2026-12-22 00:23",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
+  "a_alua",
+  "a_bbar",
+  "a_bma",
+  "a_cepu",
+  "a_ggal",
+  "a_loma",
+  "a_pamp",
+  "a_supv",
+  "a_teco",
+  "a_tgs",
+  "a_txar",
+  "a_ypf",
   "brent",
   "brl",
   "cny",
@@ -72,25 +84,6 @@
   "x_moi",
   "x_pp"
  ],
- "series_con_dato_nuevo_del_indec": [
-  "emae con dato a 2026-10 (la API llegaba a 2026-09)",
-  "emae_de con dato a 2026-10 (la API llegaba a 2026-09)",
-  "emae_tc con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_agro con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_pesca con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_minas con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_ind con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_egas con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_const con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_com con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_hot con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_trans con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_fin con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_inmo con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_adm con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_ens con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_salud con dato a 2026-10 (la API llegaba a 2026-09)",
-  "s_otros con dato a 2026-10 (la API llegaba a 2026-09)"
- ],
+ "series_con_dato_nuevo_del_indec": [],
  "otros_avisos": []
 }
