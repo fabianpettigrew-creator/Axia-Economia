@@ -1,19 +1,7 @@
 {
- "actualizado": "2026-12-23 00:43",
+ "actualizado": "2026-12-23 05:54",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
-  "a_alua",
-  "a_bbar",
-  "a_bma",
-  "a_cepu",
-  "a_ggal",
-  "a_loma",
-  "a_pamp",
-  "a_supv",
-  "a_teco",
-  "a_tgs",
-  "a_txar",
-  "a_ypf",
   "brent",
   "brl",
   "bvsp",
@@ -65,6 +53,7 @@
   "sal_priv",
   "sal_pub",
   "salarios",
+  "spx",
   "super",
   "ucii",
   "ucii_alim",
@@ -86,5 +75,8 @@
   "x_pp"
  ],
  "series_con_dato_nuevo_del_indec": [],
- "otros_avisos": []
+ "otros_avisos": [
+  "AVISO: no se pudo leer el indice de BYMA: 'date'",
+  "AVISO: REM: HTTPSConnectionPool(host='www.bcra.gob.ar', port=443): Read timed out. (read timeout=90)"
+ ]
 }
