@@ -1,10 +1,9 @@
 {
- "actualizado": "2026-12-23 21:17",
+ "actualizado": "2026-12-23 23:42",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
   "brl",
-  "bvsp",
   "cny",
   "cobre",
   "dxy",
@@ -53,7 +52,6 @@
   "sal_priv",
   "sal_pub",
   "salarios",
-  "spx",
   "super",
   "ucii",
   "ucii_alim",
