@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29 01:16",
+ "actualizado": "2026-12-29 02:01",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "a_alua",
@@ -14,6 +14,7 @@
   "a_tgs",
   "a_txar",
   "a_ypf",
+  "aceite_soja",
   "brent",
   "brl",
   "cny",
@@ -28,6 +29,7 @@
   "eurusd",
   "expo",
   "gas_hh",
+  "harina_soja",
   "impo",
   "ipc",
   "ipc_est",
