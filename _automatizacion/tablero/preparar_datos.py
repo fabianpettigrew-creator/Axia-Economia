@@ -198,14 +198,17 @@ def g20(hoy: pd.Timestamp) -> dict:
             if crudo is None:
                 raise
             print("Aviso: no se pudo actualizar el WEO del FMI, uso la copia del", crudo["bajado"][:10], "-", e)
-    anios = [str(a) for a in range(2000, hoy.year + 6)]
+    # Hasta el último año con datos: en enero el año nuevo del horizonte todavía no existe en el WEO (31/12/2026).
+    con_dato = [int(a) for v in crudo["valores"].values() for p in v.values() for a, x in p.items() if x is not None]
+    anios = [str(a) for a in range(2000, min(hoy.year + 5, max(con_dato)) + 1)]
     ind = {}
     for k, (cod, nombre, u, dec) in WEO.items():
         val = crudo["valores"][cod]
         ind[k] = {"n": nombre, "u": u, "dec": dec,
                   "v": {p: [None if val[p].get(a) is None else round(float(val[p][a]), dec if dec else 0) for a in anios] for p in G20}}
-    # Desde el año en curso las cifras son proyecciones del FMI.
-    return {"paises": G20, "anios": [int(a) for a in anios], "proy_desde": hoy.year, "ind": ind, "bajado": crudo["bajado"][:10]}
+    # Desde el año en curso las cifras son proyecciones del FMI; hasta el WEO de abril, también las del año anterior.
+    proy_desde = hoy.year if hoy.month >= 5 else hoy.year - 1
+    return {"paises": G20, "anios": [int(a) for a in anios], "proy_desde": proy_desde, "ind": ind, "bajado": crudo["bajado"][:10]}
 
 
 def main():
@@ -232,7 +235,7 @@ def main():
     sec["tipo-cambio"] = {
         "kpis": {"oficial": ult(tc), "ccl": ult(ccl, 0), "blue": ult(blue, 0), "brecha": ult(brecha, 1),
                  **({"techo": ult(bandas["Banda superior"]),
-                     "techo_dist": round(float(bandas["Banda superior"].iloc[-1] / tc.iloc[-1] - 1) * 100, 1)} if bandas else {}),
+                     "techo_dist": round(float(1 - tc.iloc[-1] / bandas["Banda superior"].iloc[-1]) * 100, 1)} if bandas else {}),
                  "oficial_30d": round(float(tc.iloc[-1] / tc[: tc.index[-1] - pd.Timedelta(days=30)].iloc[-1] - 1) * 100, 2)},
         "cotizaciones": {**{n: serie(s) for n, s in tcs.items()}, **{n: serie(s) for n, s in bandas.items()}},
         "brecha": {"Brecha CCL / mayorista": serie(brecha, 1)},

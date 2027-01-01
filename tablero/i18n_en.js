@@ -62,7 +62,7 @@ window.EN = {
 
   // ---------- análisis a pedido
   "El Número AXIA": "The AXIA Number",
-  "Nuestro pronóstico del PIB, que combina modelos propios con el consenso del mercado, con escenarios alternativos.": "Our GDP forecast, combining our own models with market consensus, including alternative scenarios.",
+  "Nuestro pronóstico del PIB, que combina modelos propios, con escenarios alternativos.": "Our GDP forecast, combining our own models, including alternative scenarios.",
   "Pronóstico del PIB trimestral y anual": "Quarterly and annual GDP forecast",
   "Comparación con el consenso del mercado": "Comparison with market consensus",
   "Escenarios alternativos y supuestos explícitos": "Alternative scenarios with explicit assumptions",

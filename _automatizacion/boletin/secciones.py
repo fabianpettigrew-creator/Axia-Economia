@@ -118,18 +118,24 @@ def trim_txt(per: str) -> str:
     return f"{['I', 'II', 'III', 'IV'][int(q) - 1]}-{a[2:]}"
 
 
+def base_anio(t) -> pd.Timestamp:
+    """31 de diciembre contra el que se mide «en el año». El cierre de diciembre se arma con t = 1 de enero:
+    ahí el año que se informa es el que terminó, no el que empieza (31/12/2026)."""
+    return pd.Timestamp((pd.Timestamp(t) - pd.Timedelta(days=1)).year - 1, 12, 31)
+
+
 def var_periodos(s, t):
     """Variaciones % a 1 mes, en el año y a 12 meses al día t."""
     ult = al(s, t)
     return (ult / al(s, t - pd.Timedelta(days=30)) - 1) * 100, \
-           (ult / al(s, pd.Timestamp(t.year - 1, 12, 31)) - 1) * 100, \
+           (ult / al(s, base_anio(t)) - 1) * 100, \
            (ult / al(s, t - pd.Timedelta(days=365)) - 1) * 100
 
 
 def dif_periodos(s, t):
     """Diferencias (en las unidades de la serie) a 1 mes, en el año y a 12 meses."""
     ult = al(s, t)
-    return ult - al(s, t - pd.Timedelta(days=30)), ult - al(s, pd.Timestamp(t.year - 1, 12, 31)), \
+    return ult - al(s, t - pd.Timedelta(days=30)), ult - al(s, base_anio(t)), \
         ult - al(s, t - pd.Timedelta(days=365))
 
 
@@ -152,7 +158,7 @@ def valores_monetario(c) -> dict:
     v["cam_a3500"] = "$ " + C.num(tc.iloc[-1], 2)
     v["cam_fecha"] = fecha_c(tc.index[-1])
     v["cam_a3500_mm"] = C.pct(C.var(tcm)[mc])
-    v["cam_a3500_ytd"] = C.pct((tc.iloc[-1] / al(tc, pd.Timestamp(hoy.year - 1, 12, 31)) - 1) * 100)
+    v["cam_a3500_ytd"] = C.pct((tc.iloc[-1] / al(tc, base_anio(hoy)) - 1) * 100)
     v["cam_a3500_ia"] = C.pct((tc.iloc[-1] / al(tc, hoy - pd.Timedelta(days=365)) - 1) * 100)
     v["cam_ccl"] = "$ " + C.num(ccl.iloc[-1], 0)
     v["cam_blue"] = "$ " + C.num(blue.iloc[-1], 0)
@@ -536,8 +542,8 @@ def html_internacional(c) -> str:
         {"nombre": "Tesoro 2 años", "s": d["ust2"][desde:], "color": "var(--s2)"},
         {"nombre": "Tesoro 10 años", "s": d["ust10"][desde:], "color": "var(--s3)"}],
         dec_lbl=2, titulo_aria="Tasas de interés de Estados Unidos")
-    base = pd.Timestamp(hoy.year - 1, 12, 31)
-    desde_c = pd.Timestamp(hoy.year - 1, 1, 1)
+    base = base_anio(hoy)
+    desde_c = pd.Timestamp(base.year, 1, 1)
     com = []
     for (k, n), col in zip([("soja", "Soja"), ("maiz", "Maíz"), ("trigo", "Trigo"), ("brent", "Petróleo Brent")],
                            ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"]):
@@ -558,7 +564,7 @@ def html_internacional(c) -> str:
     return (c.M("internacional_1")
             + N.fig("Tasas de interés de Estados Unidos", "%, datos diarios", g_tasas, c.fuente(["fed"]))
             + c.M("internacional_2")
-            + N.fig("Precios internacionales de commodities", f"Índice 31-dic-{str(hoy.year - 1)[2:]} = 100, datos diarios", g_com,
+            + N.fig("Precios internacionales de commodities", f"Índice 31-dic-{str(base.year)[2:]} = 100, datos diarios", g_com,
                     "AXIA en base a datos de CME Group y ICE (vía Yahoo Finance)")
             + N.cuadro("Mercados internacionales", f"Último dato al {C.fecha_larga(hoy)}",
                        G_tabla(filas, ["Último", "Var. 1 mes", "Var. en el año", "Var. 12 meses"]),
