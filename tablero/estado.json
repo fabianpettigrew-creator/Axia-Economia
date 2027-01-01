@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01 06:54",
+ "actualizado": "2027-01-01 11:18",
  "origen": "GitHub Actions",
  "series_rellenas_con_el_dia_anterior": [
   "brent",
@@ -74,6 +74,6 @@
  ],
  "series_con_dato_nuevo_del_indec": [],
  "otros_avisos": [
-  "AVISO: BYMA todavia no tiene el cierre del Merval de None"
+  "AVISO: no se pudo leer el indice de BYMA: list index out of range"
  ]
 }
